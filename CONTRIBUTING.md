@@ -1,6 +1,6 @@
 # Contributing
 
-<!-- Agents MUST read ./AGENTS.md. This document is for humans. -->
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
 Documentation for developers and maintainers of this project. User-facing
 documentation — requirements, installation, and usage — is in the root-level

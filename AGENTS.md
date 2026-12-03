@@ -1,24 +1,19 @@
 # Bootstrap
 
-Provisioning scripts for a standard local development environment on
-Debian-based Linux – which may include Ubuntu 24.04 LTS under WSL2.
+Provisioning scripts for a standard local development environment on a Debian-based
+Linux – including Ubuntu 24.04 LTS under WSL2.
 
 The scripts are idempotent – safe to re-run to pick up new changes.
 
-The bootstrap script may be used to provision host environments, or to create
-an image for a containerized environment.
-[`docker-devcontainer`](https://hub.docker.com/r/kieranpotts/docker-devcontainer)
-is a Docker image that can be used for a guest
-[devcontainer](https://containers.dev/), as an alternative to installing
-the bootstrap scripts directly on a host machine.
+The bootstrap script can be used to provision host environments, or to create
+an image for a containerized development environment. In fact, tagged releases
+of this repo are used to pin builds of the `docker-devcontainer` image —
+see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
 
-Tagged released of this repository are used to pin builds of the
-[`docker-devcontainer`](https://hub.docker.com/r/kieranpotts/docker-devcontainer)
-image to a known good state.
-
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
-[IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+> [!IMPORTANT]
+> The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
+> SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Tech stack
 
@@ -28,107 +23,64 @@ SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
 
 ## Project structure
 
-- `run/install`. Entry script for provisioning a machine from scratch,
-  or re-running to pick up updates. Sources every install step in order.
+- **`run/install`** — Entry script for provisioning a machine from scratch,
+  or re-running to pick up updates.
 
-- `run/uninstall`. Entry script for removing programs that earlier versions
-  of `run/install` installed but no longer do. Sources every uninstall step
-  in order, unconditionally — it takes no `--profile`. Uninstall steps live
-  in the same `run/inc/<group>/` directories as install steps, and each MUST
-  be a no-op when its program is not installed.
+- **`run/uninstall`** — Entry script for removing programs that earlier versions
+  of `run/install` installed but no longer do.
 
-- `run/bootstrap`. DEPRECATED. A thin wrapper that execs `run/install`,
+- **`run/bootstrap`** — DEPRECATED. A thin wrapper that execs `run/install`,
   kept for machines/images pinned to older tags. New references MUST use
   `run/install` directly.
 
-- `run/inc/fn/`. Shared helper functions (`print_step`, `step`, the
-  `cli_step`/`tui_step`/`gui_step` profile wrappers, `superdo`, status
-  printers, banners), `profile.sh` (the profile predicates and runtime
-  toggles), and `install-steps.sh`, which defines `run_install_steps` — the
-  shared install step sequence.
+- **`run/inc/fn/`** — Shared helper functions.
 
-- `run/inc/var/`. Shared variables (ANSI codes).
+- **`run/inc/var/`** — Shared variables.
 
-- `run/inc/sys/`. Compatibility checks, APT setup, system updates,
-  upgrades, and teardown.
+- **`run/inc/sys/`** — Compatibility checks, APT setup, system updates, upgrades,
+  and teardown.
 
-- `run/inc/util/`. General utilities (curl, git, gnupg, wget, …).
+- **`run/inc/util/`** — General utilities (curl, git, gnupg, wget, …).
 
-- `run/inc/exec/`. Language runtimes (Node, JDK, PHP, Python).
+- **`run/inc/exec/`** — Language runtimes (Node, JDK, PHP, Python).
 
-- `run/inc/pkg/`. Third-party APT repository registration.
+- **`run/inc/pkg/`** — Third-party APT repository registration.
 
-- `run/inc/web/`. Web browsers.
+- **`run/inc/web/`** — Web browsers.
 
-- `run/inc/app/`. GUI/end-user applications.
+- **`run/inc/app/`** — GUI/end-user applications.
 
-- `run/inc/dev/`. Developer tooling (Claude, Copilot, lazygit, …).
+- **`run/inc/dev/`** — Developer tooling (Claude, Copilot, lazygit, …).
 
-- `run/inc/ops/`. Ops tooling (AWS CLI, Terraform).
+- **`run/inc/ops/`** — Ops tooling (AWS CLI, Terraform).
 
-- `run/inc/phy/`. Hardware-related tooling (eg. ROCm).
+- **`run/inc/phy/`** — Hardware-related tooling (eg. ROCm).
 
-- `docs/`. Developer documentation: architecture decision records
-  (`docs/decisions/`) and development notes (`docs/development/`).
-  Installation, requirements, and the per-profile tools table live in the
-  root `README.md`.
+- **`docs/`** — Developer documentation.
 
 ## Tools
 
-- `./run/install --profile=<cli|tui|gui>` to provision a target machine
-  from scratch. There is no default profile. Omitting `--profile` prompts
-  for one at a terminal, and errors in a non-interactive run. `cli` is the
-  minimal tooling a coding agent needs in a headless container, `gui` the
-  full workstation install. See the `## 💻 Programs` table in `README.md`.
+- **`make install PROFILE=<cli|tui|gui>`** — Provision a target machine from
+  scratch.
 
-- `./run/install --help` to print the usage banner.
+- **`./run/install --help`** — Print the usage banner.
 
-- `./run/uninstall` to remove programs the bootstrapper no longer installs.
+- **`make uninstall`** — Remove programs the bootstrapper no longer installs.
 
-- `shellcheck -x --severity=warning run/**/*.sh run/install run/uninstall run/bootstrap run/version`
-  to lint shell scripts, at the same threshold CI enforces.
+- **`make version`** — Tag a release point. Interactive. Moves the
+  `CHANGELOG.md` "Unreleased" entries under the new version, commits, and
+  creates an annotated tag, without pushing.
 
-- `ec` (editorconfig-checker) to validate files against `.editorconfig`.
+- **`shellcheck -x --severity=warning run/**/*.sh run/install run/uninstall run/bootstrap run/version`** —
+  Lint shell scripts, at the same threshold CI enforces.
+
+- **`ec`** (editorconfig-checker) — Validate files against `.editorconfig`.
   Configured by `.editorconfig-checker.json`, which disables only the
   IndentSize check.
 
-- `codespell --skip='./.git'` to check for common misspellings.
+- **`codespell --skip='./.git'`** — Check for common misspellings.
 
-  All three run in CI on every push — see `.github/workflows/`.
-
-## Install profiles
-
-`--profile` is the only axis controlling *what* gets installed. It answers
-"who is driving this machine?", and the three answers are cumulative —
-`cli` ⊆ `tui` ⊆ `gui`:
-
-- `cli`. Nobody. A headless container running coding agents, eg.
-  `docker-devcontainer`. No human to prompt, no display.
-- `tui`. A human at a terminal, with no display.
-- `gui`. A human at a desktop. The full workstation install.
-
-There is no default profile. `run/install` requires `--profile`, prompting
-for one interactively when it's omitted at a terminal, and erroring in a
-non-interactive run (no TTY on stdin).
-
-`tui` names the *environment*, not the shape of the tools. That profile
-holds plenty of non-interactive CLIs (`aws`, `ffmpeg`, `terraform`)
-alongside actual terminal UIs.
-
-Profile membership is declared at the call site in
-`run/inc/fn/install-steps.sh`, via `cli_step`, `tui_step`, or `gui_step` —
-never by a guard inside a step file. That keeps "what does this profile
-install?" answerable by reading one file, and it is why `run/inc/fn/steps.sh`
-has three wrappers rather than one. The `## 💻 Programs` table in
-`README.md` is the rendered summary.
-Steps outside the selected profile are skipped silently. Every step inside
-it runs unattended, with no per-tool prompt.
-
-The predicates behind all of this live in `run/inc/fn/profile.sh`:
-`profile_at_least` (used by the wrappers) and `is_cli_profile`. An
-unrecognised `--profile=<value>` is rejected at parse time. There is no
-`--gui` flag. It was replaced by `--profile=gui`, and passing it now exits
-with an error pointing at the replacement.
+`shellcheck`, `ec`, and `codespell` all run in CI on every push.
 
 ## Rules
 
@@ -221,18 +173,7 @@ The following skills, scoped to this project, are installed in the
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009) \
-  Use when working with Git. Covers commits, branching, merging, integration
-  strategies, cutting releases, and configuring Git/PR/CI tooling.
-
-- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031) \
-  Use when authoring or modifying shell scripts that must be POSIX-compliant
-  and run across multiple shells (sh, bash, zsh, dash) and platforms.
-
-- [**TS-32: Bash**](https://kieranpotts.com/standards/032) \
-  Use when authoring or modifying scripts that target Bash specifically, and
-  which use Bash extensions ("Bashisms").
-
-- [**TS-58: Docker**](https://kieranpotts.com/standards/058) \
-  Use when designing Dockerfiles, building Docker images, or running Docker
-  containers.
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
+- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031)
+- [**TS-32: Bash**](https://kieranpotts.com/standards/032)
+- [**TS-58: Docker**](https://kieranpotts.com/standards/058)
