@@ -47,6 +47,7 @@ script installs.
 | `git-delta`                  |     ✅      |     ✅     |
 | `git-lfs`                    |     ✅      |     ✅     |
 | `gnupg`                      |     ✅      |     ✅     |
+| `grist-desktop`              |     ✅      |     —      |
 | `herdr`                      |     ✅      |     —      |
 | `hermes-agent`               |     ✅      |     ✅     |
 | `htop`                       |     ✅      |     ✅     |
@@ -103,6 +104,8 @@ script installs.
 | `skills-ref`                 |     ✅      |     ✅     |
 | `software-properties-common` |     ✅      |     ✅     |
 | `sourcegit`                  |     ✅      |     ✅     |
+| `sqlite3`                    |     ✅      |     —      |
+| `sqlitebrowser`              |     ✅      |     —      |
 | `ssh`                        |     ✅      |     —      |
 | `tar`                        |     ✅      |     ✅     |
 | `t3code`                     |     ✅      |     —      |

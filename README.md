@@ -105,6 +105,7 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `git-delta`                  | ✅  | ✅  | ✅  |
 | `git-lfs`                    | ✅  | ✅  | ✅  |
 | `gnupg`                      | ✅  | ✅  | ✅  |
+| `grist-desktop`              | —   | —   | ✅  |
 | `herdr`                      | —   | ✅  | ✅  |
 | `hermes-agent`               | —   | ✅  | ✅  |
 | `htop`                       | —   | ✅  | ✅  |
@@ -161,6 +162,8 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `skills-ref`                 | ✅  | ✅  | ✅  |
 | `software-properties-common` | ✅  | ✅  | ✅  |
 | `sourcegit`                  | —   | —   | ✅  |
+| `sqlite3`                    | ✅  | ✅  | ✅  |
+| `sqlitebrowser`              | —   | —   | ✅  |
 | `ssh`                        | ✅  | ✅  | ✅  |
 | `tar`                        | ✅  | ✅  | ✅  |
 | `t3code`                     | —   | —   | ✅  |

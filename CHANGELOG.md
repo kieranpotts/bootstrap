@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Install the SQLite shell (`sqlite3`), via APT, in every profile.
+- Install DB Browser for SQLite (`sqlitebrowser`), via APT, in the `gui` profile.
+- Install Grist Desktop (`grist-desktop`), in the `gui` profile.
+
 ## [1.13.2] - 2026-10-29
 
 - Fix `GPG_TTY` not being set by `~/.bashrc` when the dotfiles' `local.bashrc` is in use. Its commented-out `#export GPG_TTY` line matched the duplicate check, so the real line was never written.
