@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Update OpenClaw in place with `openclaw update` when it is already installed, instead of re-running the installer.
 - Install the SQLite shell (`sqlite3`), via APT, in every profile.
 - Install DB Browser for SQLite (`sqlitebrowser`), via APT, in the `gui` profile.
 - Install Grist Desktop (`grist-desktop`), in the `gui` profile.
