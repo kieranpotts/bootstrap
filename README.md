@@ -101,6 +101,7 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `gh`                         | ✅  | ✅  | ✅  |
 | `gh-dash`                    | —   | ✅  | ✅  |
 | `ghostty`                    | —   | —   | ✅  |
+| `ghostscript`                | ✅  | ✅  | ✅  |
 | `git`                        | ✅  | ✅  | ✅  |
 | `git-delta`                  | ✅  | ✅  | ✅  |
 | `git-lfs`                    | ✅  | ✅  | ✅  |

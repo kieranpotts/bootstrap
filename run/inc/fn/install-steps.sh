@@ -79,6 +79,7 @@ run_install_steps() {
   cli_step "${inc_path}/util/bzip2.sh"
   cli_step "${inc_path}/util/dig.sh"
   cli_step "${inc_path}/util/file.sh"
+  cli_step "${inc_path}/util/ghostscript.sh"
   tui_step "${inc_path}/util/htop.sh"
   cli_step "${inc_path}/util/ip.sh"
   cli_step "${inc_path}/util/less.sh"

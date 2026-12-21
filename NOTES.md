@@ -43,6 +43,7 @@ script installs.
 | `gh`                         |     ✅      |     ✅     |
 | `gh-dash`                    |     ✅      |     —      |
 | `ghostty`                    |     ✅      |     ✅     |
+| `ghostscript`                |     ✅      |     —      |
 | `git`                        |     ✅      |     ✅     |
 | `git-delta`                  |     ✅      |     ✅     |
 | `git-lfs`                    |     ✅      |     ✅     |
