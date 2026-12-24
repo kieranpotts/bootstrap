@@ -173,7 +173,7 @@ The following skills, scoped to this project, are installed in the
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
-- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031)
-- [**TS-32: Bash**](https://kieranpotts.com/standards/032)
-- [**TS-58: Docker**](https://kieranpotts.com/standards/058)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
+- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031/AGENTS.md)
+- [**TS-32: Bash**](https://kieranpotts.com/standards/032/AGENTS.md)
+- [**TS-58: Docker**](https://kieranpotts.com/standards/058/AGENTS.md)
