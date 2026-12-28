@@ -159,6 +159,9 @@ see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
   `tui_step`, and `gui_step`), so the CLI/TUI/GUI table stays a trustworthy
   summary of `run_install_steps`.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## Skills
 
 The following skills, scoped to this project, are installed in the
