@@ -6,11 +6,9 @@ description: >-
   "install <program> on new machines", "move <program> to the gui profile",
   "drop <program> from the bootstrap", "uninstall <program>",
   "install <package> via apt", "check this apt command", or asks why a
-  package step is prompting or failing on a fresh machine. Do not use it
-  for one-off shell scripts
-  outside the bootstrap run, to run one-off package operations against the
-  current machine outside a bootstrap script, or to make local changes to
-  individual parts of the shell scripts such as the shared helpers in
+  package step is prompting or failing on a fresh machine. Do not use it for
+  one-off shell scripts outside the bootstrap run, to run one-off package
+  operations against the current machine, or to change the shared helpers in
   `run/inc/fn/`.
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep,
@@ -27,30 +25,27 @@ beyond the one line that wires a step into `run_install_steps`.
 
 Removing a program is not just deleting its install step. Machines provisioned
 by earlier versions of the bootstrap still have it, so its step file is
-rewritten to uninstall the program, and called from `./run/uninstall` instead
-of `run_install_steps`. See "Removing a program", below.
+rewritten to uninstall the program, and called from `./run/uninstall` instead of
+`run_install_steps`. See the
+[removal steps](./references/bootstrap-program-removal.md).
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment first. You MAY prompt the user to confirm any individual
-parameter that you cannot determine from context or environment — eg. an
-ambiguous program name, or a profile you cannot classify from upstream
-documentation. But do not prompt for a parameter you can resolve yourself.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **The program — REQUIRED.** The program being added, changed, or removed,
-  named by its canonical short name — the name of its executable, eg. `gh`
-  rather than `github-cli`.
+- **Program (REQUIRED)** — The program being added, changed, or removed, named
+  by its canonical short name — the name of its executable, eg. `gh` rather than
+  `github-cli`.
 
-- **The operation — REQUIRED.** Whether the program is being added, modified,
-  or removed.
+- **Operation (REQUIRED)** — Whether the program is being added, modified, or
+  removed.
 
-- **The install profile — REQUIRED for adding, OPTIONAL for changing/removing.**
-  Which of `cli`, `tui`, or `gui` the step belongs to. Unless made explicit
-  in the user's own prompt, try to determine the profile yourself — see the
-  instructions, below.
+- **Install profile (OPTIONAL)** — Which of `cli`, `tui`, or `gui` the step
+  belongs to. Needed only when adding a program. If not specified, determine it
+  in step 1, and ask the user only if the program can't be classified.
 
-- **The install mechanism — OPTIONAL.** eg. APT, NPM, a GitHub release, a
+- **Install mechanism (OPTIONAL)** — eg. APT, NPM, a GitHub release, a
   downloaded `.deb`, or an upstream install script. If not specified by the
   user, infer the best installation mechanism from the upstream project's own
   install documentation. Prefer APT where the program is packaged for Debian.
@@ -90,11 +85,11 @@ documentation. But do not prompt for a parameter you can resolve yourself.
 - The shared helpers under `run/inc/fn/` MUST be unchanged apart from the
   one line in `install-steps.sh`. Behavior belongs to the helpers.
 
-## Instructions
+## Step-by-step instructions
 
-These steps are written for adding a program. To **modify** an existing
-step, edit its file and re-run the relevant steps. To **remove** one, follow
-"Removing a program", below, instead.
+These steps are written for adding a program. To modify an existing step, edit
+its file and re-run the relevant steps. To remove one, read and follow the
+[removal steps](./references/bootstrap-program-removal.md) instead.
 
 1.  Determine the target profile: `cli`, `tui`, or `gui`.
 
@@ -122,22 +117,21 @@ step, edit its file and re-run the relevant steps. To **remove** one, follow
 
     Use the program's canonical short name as the filename.
 
-3.  Create the step file. Start with an `#!/usr/bin/env bash` shebang,
-    then a REQUIRED leading comment block recording what the script installs
-    and pointing at the upstream install docs — the only trail back to why a
-    step is written as it is. The first non-comment line MUST be the
-    `print_step "Installing <Program Name>."` call. See the **Examples**
-    section below for complete files to copy as a starting point.
+3.  Create the step file. Start with an `#!/usr/bin/env bash` shebang, then a
+    leading comment block recording what the script installs and pointing at the
+    upstream install docs — the only trail back to why a step is written as it
+    is. Make the first non-comment line the
+    `print_step "Installing <Program Name>."` call. See the examples below for
+    complete files to copy as a starting point.
 
 4.  Wire the step into the sequence. Add one line to `run_install_steps` in
     `run/inc/fn/install-steps.sh`, in the correct group. `run_install_steps` is
     the shared sequence that `run/install` runs on both a fresh bootstrap and
     a re-run against an already-provisioned machine.
 
-    The wrapper you call it with declares the profile the step belongs to.
-    That choice is the policy decision, and it MUST be made here, never
-    inside the step file. The profiles are cumulative
-    (`cli` ⊆ `tui` ⊆ `gui`):
+    The wrapper you call it with declares the profile the step belongs to. That
+    choice is the policy decision, so make it here, never inside the step file.
+    The profiles are cumulative (`cli` ⊆ `tui` ⊆ `gui`):
 
     - `tui_step`. Programs needing a human at a terminal but no display.
       Installed by `./run/install --profile=tui`.
@@ -178,10 +172,10 @@ step, edit its file and re-run the relevant steps. To **remove** one, follow
     Sort alphabetically by filename within the group regardless of which
     wrapper the line uses. Do not group by wrapper.
 
-5.  Resolve the upstream version at run time. You SHOULD NOT pin. APT steps take
+5.  Resolve the upstream version at run time. Do not pin it. APT steps take
     whatever the registry serves, NPM globals install the current tag, and steps
-    installing from GitHub releases resolve the version with `gh_latest_tag`
-    or `gh_asset_url`, compare it against the installed version, and skip the
+    installing from GitHub releases resolve the version with `gh_latest_tag` or
+    `gh_asset_url`, compare it against the installed version, and skip the
     download when they already match.
 
 6.  Update the changelog. Add a one-line bullet under the `## [Unreleased]`
@@ -200,9 +194,9 @@ step, edit its file and re-run the relevant steps. To **remove** one, follow
     - `NOTES.md`. Add or remove the program's row, recording whether
       the private `hacksltd` bootstrapper installs it too.
 
-8.  Lint the script. Run ShellCheck against the new or modified file, and against
-    `run/install` if it was touched, at the same threshold the CI workflow
-    enforces.
+8.  Lint the script. Run ShellCheck against the new or modified file, and
+    against `run/install` if it was touched, at the same threshold the CI
+    workflow enforces.
 
     ```sh
     shellcheck -x --severity=warning run/inc/<group>/<name>.sh
@@ -216,64 +210,9 @@ step, edit its file and re-run the relevant steps. To **remove** one, follow
     sensible version. Where no clean target is available, say so in your
     summary rather than claiming the step was tested.
 
-## Removing a program
-
-1.  Read the existing step file, and work out everything its install left
-    behind: packages, pipx or uv tools, npm globals, binaries copied into
-    `/usr/local/bin` or `~/.local/bin`, APT sources and keyrings. Note which
-    of these other steps still rely on — eg. a shared runtime such as `uv` —
-    and leave those in place.
-
-2.  Rewrite the step file, in place at `run/inc/<group>/<name>.sh`, to
-    uninstall the program. Keep the leading comment block, reworded to record
-    what was installed and how, so the trail back to the upstream docs
-    survives. The first non-comment line becomes
-    `print_step "Uninstalling <Program Name>."`.
-
-    Guard each removal with a read-only check, so the step is a no-op on a
-    machine where the program is absent — a fresh machine, or one that has
-    already run `./run/uninstall`. Remove things in the reverse order they
-    were installed. See the uninstall example in the **Examples** section
-    below.
-
-3.  Remove the program's call from `run_install_steps` in
-    `run/inc/fn/install-steps.sh`.
-
-4.  Add a call to the step in `./run/uninstall`, in the correct group,
-    sorted alphabetically by filename within that group. Use plain `step`:
-    the uninstaller takes no `--profile`, because a program should be removed
-    whichever profile the machine was provisioned with.
-
-    ```bash
-    step "${inc_path}/<group>/<name>.sh"
-    ```
-
-5.  If the program had its own `pkg/*` registry, and nothing else draws on
-    it, uninstall that too. Rewrite the `pkg/*` step to remove the source
-    list and keyring, and move its call into `./run/uninstall` in the same
-    way, after the program's own step.
-
-6.  Update the docs.
-
-    - `CHANGELOG.md`. Add a bullet under `## [Unreleased]`, eg.
-      `` - Stop installing Aider, and uninstall it via \`./run/uninstall\`. ``
-    - `README.md`. Delete the program's row from the `## 💻 Programs` table,
-      and add it to the list under `## 🗑️ Uninstallation`, keeping that list
-      sorted by program name.
-    - `NOTES.md`. Change the program's `kieranpotts` cell to `—`. Delete the
-      row only if `hacksltd` doesn't install it either.
-
-7.  Lint the step file and `run/uninstall`.
-
-    ```sh
-    shellcheck -x --severity=warning run/inc/<group>/<name>.sh run/uninstall
-    ```
-
-8.  Smoke-test the uninstall only with the user's say-so. Running
-    `./run/uninstall` removes programs from the machine it runs on. Where it is
-    not run, say so in your summary rather than claiming the step was tested.
-
 ## Rules
+
+- You SHOULD NOT pin a program's version.
 
 - Each step MUST be idempotent. `./run/install` is re-run to apply updates, not
   only on first provisioning. Each step MUST converge on the same end state
@@ -375,42 +314,40 @@ step, edit its file and re-run the relevant steps. To **remove** one, follow
 
 ## Edge cases
 
-- The tool depends on a language runtime. Where the tool needs Node, Python, or
-  another runtime installed earlier in the run — a global npm package, say —
-  confirm that the runtime's call in `run_install_steps` precedes the new one.
-  Do not re-install the runtime inside the tool's own step file.
+- If the tool depends on a language runtime installed earlier in the run, such
+  as Node or Python, then confirm that the runtime's call in `run_install_steps`
+  precedes the new one. Do not re-install the runtime inside the tool's own step
+  file.
 
-- The tool modifies `.bashrc`. Guard the append with a `grep -q` check, so
-  re-running the bootstrap does not duplicate exports. See `run/inc/exec/node.sh`
-  for the pattern.
+- If the tool modifies `.bashrc`, then guard the append with a `grep -q` check,
+  so re-running the bootstrap does not duplicate exports. See
+  `run/inc/exec/node.sh` for the pattern.
 
-- The tool needs a third-party APT repository. Register the repository in its
-  own `pkg/*` step, and keep the install itself a plain APT step. Call the
-  registry with the same wrapper as the packages it serves — `step` when every
-  package is a `cli_step` (eg. `pkg/github.sh`), `tui_step` when every package
-  is a `tui_step`, `gui_step` when every package is a `gui_step` — so a profile
-  never registers a repository it can never install from.
+- If the tool needs a third-party APT repository, then register the repository
+  in its own `pkg/*` step, and keep the install itself a plain APT step. Call
+  the registry with the same wrapper as the packages it serves — `step` when
+  every package is a `cli_step` (eg. `pkg/github.sh`), `tui_step` when every
+  package is a `tui_step`, `gui_step` when every package is a `gui_step` — so a
+  profile never registers a repository it can never install from.
 
-- The tool is being removed. Follow "Removing a program", above. The one
-  exception is a step that was never part of a released tag, and so never
-  reached a machine. Then simply delete the step file and its call, and
-  revert the doc changes that added it.
+- If the tool being removed was never part of a released tag, and so never
+  reached a machine, then skip the removal steps. Simply delete the step file
+  and its call, and revert the doc changes that added it.
 
-- A removed tool is being added back. Rewrite its step file as an install
-  step again, move its call from `./run/uninstall` back into
-  `run_install_steps`, and move it from `## 🗑️ Uninstallation` back into
-  the `## 💻 Programs` table in `README.md`.
+- If a removed tool is being added back, then rewrite its step file as an
+  install step again, move its call from `./run/uninstall` back into
+  `run_install_steps`, and move it from `## 🗑️ Uninstallation` back into the
+  `## 💻 Programs` table in `README.md`.
 
-- An uninstall step is no longer needed. Once every machine has run
-  `./run/uninstall` since the program was removed, its step can be retired:
-  delete the file, its call, and its entry under `## 🗑️ Uninstallation`.
-  Only the user knows when that point has been reached, so do this only when
-  asked.
+- If the user says that an uninstall step is no longer needed, then delete the
+  file, its call, and its entry under `## 🗑️ Uninstallation`. This is safe only
+  once every machine has run `./run/uninstall` since the program was removed,
+  which only the user knows, so do it only when asked.
 
-- The step must run only on first provisioning. System compatibility checks
-  (`sys/checks.sh`) and the base `util/*` installs live inline in `run/install`,
-  ahead of `run_install_steps`, rather than as steps in the shared sequence.
-  Add to that inline sequence only for genuine first-run plumbing.
+- If the step must run only on first provisioning, then add it to the inline
+  sequence in `run/install`, ahead of `run_install_steps`, and only for genuine
+  first-run plumbing. System compatibility checks (`sys/checks.sh`) and the base
+  `util/*` installs live there, rather than as steps in the shared sequence.
 
 ## Examples
 
@@ -456,61 +393,23 @@ step, edit its file and re-run the relevant steps. To **remove** one, follow
   gh --version
   ```
 
-- An uninstall step, called from `./run/uninstall`. Each removal is guarded,
-  so the step converges on a machine where the program is already absent.
-
-  ```bash
-  #!/usr/bin/env bash
-
-  #
-  # Uninstall Aider.
-  #
-  # Aider was previously installed via `aider-install`, which is itself installed
-  # in pipx. `aider-install` then installs the `aider-chat` package as a uv tool.
-  # So both must be removed, in reverse order. `uv` itself is left in place, as
-  # other tools may be managed by it.
-  #
-  # https://aider.chat/docs/install.html
-  #
-
-  print_step "Uninstalling Aider."
-
-  # uv and pipx place executables in ~/.local/bin, which is not on PATH in a
-  # non-interactive shell.
-  export PATH="${HOME}/.local/bin:${PATH}"
-
-  if command -v uv >/dev/null 2>&1 && uv tool list 2>/dev/null | grep -q '^aider-chat '; then
-    print_info "Uninstalling aider-chat via uv."
-    uv tool uninstall aider-chat
-  else
-    print_info "aider-chat is not installed as a uv tool. Skipping."
-  fi
-
-  if python3 -m pipx list --short 2>/dev/null | grep -q '^aider-install '; then
-    print_info "Uninstalling aider installer from pipx."
-    python3 -m pipx uninstall aider-install
-  else
-    print_info "aider-install is not installed in pipx. Skipping."
-  fi
-  ```
-
-  For an APT package, guard with `dpkg -s` instead:
-
-  ```bash
-  if dpkg -s <package> >/dev/null 2>&1; then
-    superdo apt-get purge -y <package>
-  fi
-  ```
-
 - APT call forms, for the install commands inside a step:
 
   - Install a package — `superdo apt-get install -y <package>`.
   - Remove a package — `superdo apt-get remove -y <package>`.
-  - Remove a package and its configuration — `superdo apt-get purge -y <package>`.
+  - Remove a package and its configuration —
+    `superdo apt-get purge -y <package>`.
   - Update the package index — `superdo apt-get update`.
   - Install a downloaded `.deb` — `superdo dpkg -i <file>.deb`.
-  - Test whether a package is installed  — `dpkg -s <package> >/dev/null 2>&1`.
-  - Read the installed version — `dpkg -s <package> | grep -oP 'Version: \K[^ ]+'`.
+  - Test whether a package is installed — `dpkg -s <package> >/dev/null 2>&1`.
+  - Read the installed version —
+    `dpkg -s <package> | grep -oP 'Version: \K[^ ]+'`.
   - List installed packages — `dpkg -l`.
   - Search available packages — `apt-cache search <term>`.
   - Show package details — `apt-cache show <package>`.
+
+## References
+
+- [Removal steps](./references/bootstrap-program-removal.md) — Read when the
+  operation is a removal. Covers the uninstall step, the call from
+  `./run/uninstall`, and the docs to update, with an example.

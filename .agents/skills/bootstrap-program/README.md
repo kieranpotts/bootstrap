@@ -8,9 +8,10 @@ script.
 
 ## Interactivity
 
-The agent is instructed to resolve the target program and install profile from
-the context and environment, but to confirm with the user if there is any 
-doubt about these parameters.
+This skill is interactive. The agent works out the target program and install
+profile from the context and environment, but asks you if either is in doubt. It
+also asks before it runs `./run/uninstall` to test a removal, because that
+removes programs from your machine.
 
 For the install profile (`cli`, `tui`, or `gui`), the agent attempts to 
 classify the program from its man page or upstream documentation.
@@ -32,6 +33,16 @@ classify the program from its man page or upstream documentation.
 > Review the apt calls in this install step.
 
 > Why does this package step prompt on a fresh machine?
+
+## Outcomes
+
+When you add a program, you get a step file under `run/inc/`, a call to it in
+the shared install sequence, and matching entries in `CHANGELOG.md`,
+`README.md`, and `NOTES.md`. When you remove one, its step file is rewritten to
+uninstall it, and is called from `./run/uninstall` instead.
+
+The agent lints the scripts with ShellCheck and says whether it could smoke-test
+them. It leaves the changes uncommitted for you to review.
 
 ## Recommended models
 
