@@ -1,7 +1,7 @@
 # Bootstrap
 
-Provisioning scripts for a standard local development environment on a Debian-based
-Linux – including Ubuntu 24.04 LTS under WSL2.
+Provisioning scripts for a standard local development environment on a
+Debian-based Linux – including Ubuntu 24.04 LTS under WSL2.
 
 The scripts are idempotent – safe to re-run to pick up new changes.
 
@@ -37,8 +37,8 @@ see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
 
 - **`run/inc/var/`** — Shared variables.
 
-- **`run/inc/sys/`** — Compatibility checks, APT setup, system updates, upgrades,
-  and teardown.
+- **`run/inc/sys/`** — Compatibility checks, APT setup, system updates,
+  upgrades, and teardown.
 
 - **`run/inc/util/`** — General utilities (curl, git, gnupg, wget, …).
 
@@ -71,8 +71,8 @@ see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
   `CHANGELOG.md` "Unreleased" entries under the new version, commits, and
   creates an annotated tag, without pushing.
 
-- **`shellcheck -x --severity=warning run/**/*.sh run/install run/uninstall run/bootstrap run/version`** —
-  Lint shell scripts, at the same threshold CI enforces.
+- **`shellcheck -x --severity=warning run/**/*.sh run/install run/uninstall run/bootstrap run/version`**
+  — Lint shell scripts, at the same threshold CI enforces.
 
 - **`ec`** (editorconfig-checker) — Validate files against `.editorconfig`.
   Configured by `.editorconfig-checker.json`, which disables only the
@@ -81,6 +81,9 @@ see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
 - **`codespell --skip='./.git'`** — Check for common misspellings.
 
 `shellcheck`, `ec`, and `codespell` all run in CI on every push.
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
 
 ## Rules
 
@@ -138,8 +141,8 @@ see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
   therefore how a machine gets upgraded, and two builds of the same
   bootstrap tag are not byte-identical.
 
-  The reproducibility pin is the git tag on *this* repository, which fixes
-  the install *logic* — `docker-devcontainer` builds against a tag, not
+  The reproducibility pin is the git tag on _this_ repository, which fixes
+  the install _logic_ — `docker-devcontainer` builds against a tag, not
   against `latest/dev`. Pin an individual upstream version only when a
   specific build has to be reproduced exactly, or when a known-bad upstream
   release has to be avoided, and record why in a comment beside the pin.
