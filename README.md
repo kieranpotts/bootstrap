@@ -20,8 +20,8 @@ WSL is no longer supported.
 2.  From the root directory of this repository, run `make install` or
     `./run/install`.
 
-    You'll be prompted to type one of `cli`, `tui`, or `gui`. For non-interactive
-    use, pass the value to the `--profile` option.
+    You'll be prompted to type one of `cli`, `tui`, or `gui`. For
+    non-interactive use, pass the value to the `--profile` option.
 
     ```
     ./run/install --profile=gui
@@ -49,18 +49,18 @@ The following programs are uninstalled:
 The following programs are installed. The profile names describe the shape of
 the target _environment_ rather than the format of the _programs_ themselves.
 
-* The `cli` profile installs a minimal toolset for simple, programmatic
+- The `cli` profile installs a minimal toolset for simple, programmatic
   execution in headless environments. It is intended for use in devcontainers
   and other isolated environments where agents may be operated. `vim-tiny`
   also ships here, which may come in handy for humans who need to edit things
   like `.gitconfig` files.
 
-* The `tui` profile is intended for use in environments where the primary
+- The `tui` profile is intended for use in environments where the primary
   interface is a terminal. It includes TUI programs like `lazygit`, but also
   non-interactive CLIs like `aws`, `ffmpeg`, and `terraform` — heavier tools
   that you might want to keep out of reach of agents.
 
-* The `gui` profile installs everything in the `cli` and `tui` profiles plus
+- The `gui` profile installs everything in the `cli` and `tui` profiles plus
   graphical applications, browsers, and code editors.
 
 The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.

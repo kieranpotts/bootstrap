@@ -24,14 +24,14 @@ everything running inside it, does not survive a restart.
 This restores pane _structure_ only. A running command is not resumed,
 just the shell and its working directory.
 
-`lazy-tmux` (<https://lazy-tmux.xyz/>) was raised as a candidate replacement
-for these TPM plugins. It is a standalone Go CLI (not a TPM plugin) that
-snapshots windows, panes, layout, scrollback, and the running command line, and
-restores by replaying that metadata through an interactive fuzzy-search picker.
-It has its own autosave daemon, comparable to continuum's, and an optional
-"restore on tmux startup" hook. It does not use CRIU or any real process-state
-check-pointing. A "resumed" command is re-run from scratch, with prior scrollback
-pasted back in.
+`lazy-tmux` (<https://lazy-tmux.xyz/>) was raised as a candidate replacement for
+these TPM plugins. It is a standalone Go CLI (not a TPM plugin) that snapshots
+windows, panes, layout, scrollback, and the running command line, and restores
+by replaying that metadata through an interactive fuzzy-search picker. It has
+its own autosave daemon, comparable to continuum's, and an optional "restore on
+tmux startup" hook. It does not use CRIU or any real process-state
+check-pointing. A "resumed" command is re-run from scratch, with prior
+scrollback pasted back in.
 
 ## Decision
 

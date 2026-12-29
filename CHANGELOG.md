@@ -3,42 +3,61 @@
 ## [Unreleased]
 
 - Install Ghostscript (`gs`), via APT, in every profile.
-- Update OpenClaw in place with `openclaw update` when it is already installed, instead of re-running the installer.
+- Update OpenClaw in place with `openclaw update` when it is already installed,
+  instead of re-running the installer.
 - Install the SQLite shell (`sqlite3`), via APT, in every profile.
-- Install DB Browser for SQLite (`sqlitebrowser`), via APT, in the `gui` profile.
+- Install DB Browser for SQLite (`sqlitebrowser`), via APT, in the `gui`
+  profile.
 - Install Grist Desktop (`grist-desktop`), in the `gui` profile.
 
 ## [1.13.2] - 2026-10-29
 
-- Fix `GPG_TTY` not being set by `~/.bashrc` when the dotfiles' `local.bashrc` is in use. Its commented-out `#export GPG_TTY` line matched the duplicate check, so the real line was never written.
-- Write `export GPG_TTY=$(tty)` literally, so each shell sets its own terminal, instead of the terminal (or "not a tty") of the bootstrap run.
-- Do not launch `gpg-agent` from `~/.bashrc` in the `cli` profile, where the host's agent is used instead.
+- Fix `GPG_TTY` not being set by `~/.bashrc` when the dotfiles' `local.bashrc`
+  is in use. Its commented-out `#export GPG_TTY` line matched the duplicate
+  check, so the real line was never written.
+- Write `export GPG_TTY=$(tty)` literally, so each shell sets its own terminal,
+  instead of the terminal (or "not a tty") of the bootstrap run.
+- Do not launch `gpg-agent` from `~/.bashrc` in the `cli` profile, where the
+  host's agent is used instead.
 
 ## [1.13.1] - 2026-10-29
 
-- Fix NVM not being loaded by `~/.bashrc` when the dotfiles' `local.bashrc` is in use. Its commented-out `#export NVM_DIR` line matched the duplicate check, so the real lines were never written.
-- Maintain the `~/.nvm/current` symlink to the default Node.js version, so `~/.nvm/current/bin` can be put on PATH for processes that do not read shell startup files.
+- Fix NVM not being loaded by `~/.bashrc` when the dotfiles' `local.bashrc` is
+  in use. Its commented-out `#export NVM_DIR` line matched the duplicate check,
+  so the real lines were never written.
+- Maintain the `~/.nvm/current` symlink to the default Node.js version, so
+  `~/.nvm/current/bin` can be put on PATH for processes that do not read shell
+  startup files.
 
 ## [1.13.0] - 2026-10-29
 
-- Install Claude Code via the native installer, instead of as a global NPM package.
-- Uninstall the NPM package of Claude Code, from every NVM-managed Node.js version.
+- Install Claude Code via the native installer, instead of as a global NPM
+  package.
+- Uninstall the NPM package of Claude Code, from every NVM-managed Node.js
+  version.
 
 ## [1.12.0] - 2026-10-28
 
-- Print the GitHub Releases helpers' errors (eg. on hitting the API rate limit) to stderr, so they show in the log instead of being swallowed by the calling step's `$(...)`.
-- Stop piping `gh_latest_tag`/`gh_latest_release_tag` through `sed` in install steps, which masked their failure and let the step continue with a bad version.
+- Print the GitHub Releases helpers' errors (eg. on hitting the API rate limit)
+  to stderr, so they show in the log instead of being swallowed by the calling
+  step's `$(...)`.
+- Stop piping `gh_latest_tag`/`gh_latest_release_tag` through `sed` in install
+  steps, which masked their failure and let the step continue with a bad
+  version.
 
 ## [1.11.0] - 2026-10-28
 
 - Add `./run/uninstall` (and `make uninstall`) for removing legacy programs.
 - Uninstall Aider.
 - Install ripgrep from the upstream GitHub release `.deb`.
-- Install Neovim from the upstream release tarball (`/opt/nvim`), instead of APT.
-- Preseed the VS Code package's debconf prompt, which otherwise stalls away-from-keyboard runs.
+- Install Neovim from the upstream release tarball (`/opt/nvim`), instead of
+  APT.
+- Preseed the VS Code package's debconf prompt, which otherwise stalls
+  away-from-keyboard runs.
 - Bump pinned Node.js from v26.10.0 to v26.12.1, as required by OpenClaw.
 - Don't start open-webui automatically.
-- Activate the pinned Node.js before running the OpenClaw installer, which otherwise falls back to a stale NVM-managed v26.10.0 that the package rejects.
+- Activate the pinned Node.js before running the OpenClaw installer, which
+  otherwise falls back to a stale NVM-managed v26.10.0 that the package rejects.
 
 ## [1.10.0] - 2026-10-28
 
@@ -57,26 +76,43 @@
 - Install Herdr (`herdr`) in the `tui` profile.
 - Install T3 Code (`t3code`) in the `gui` profile.
 - Install Hunk (`hunk`) in the `tui` profile.
-- Refresh the HashiCorp and Microsoft APT signing keys on every run (and restore Edge's `signed-by`), so upstream key rotations no longer break `apt update`.
+- Refresh the HashiCorp and Microsoft APT signing keys on every run (and restore
+  Edge's `signed-by`), so upstream key rotations no longer break `apt update`.
 
 ## [1.8.0] - 2026-10-02
 
 **Added**
-- Install Delta (`delta`, the Zed agentic development environment) in the `gui` profile.
-- Install Teams for Linux (`teams-for-linux`) in the `gui` profile, via its official APT repository.
+- Install Delta (`delta`, the Zed agentic development environment) in the `gui`
+  profile.
+- Install Teams for Linux (`teams-for-linux`) in the `gui` profile, via its
+  official APT repository.
 
 **Changed**
-- Merge the `apt` agent skill into `install-step` and rename it to `bootstrap-program`.
-- Reclassify Pi Coding Agent (`pi`) from `tui` to `cli`, so it is available to coding agents in headless containers (it can be used programmatically).
-- Replace stale `docs/tools.md`, `docs/installation.md`, and `docs/requirements.md` references with pointers to the corresponding sections of the root `README.md` (the profile table, installation, and requirements content moved out of `docs/`).
-- Tighten the `pkg/*` registry rule to cover TUI-only repos too, and reclassify `pkg/docker.sh` and `pkg/hashicorp.sh` from `step` to `tui_step` so the `cli` profile no longer registers repositories (Docker, HashiCorp) it never installs from.
-- Disabled git-delta installation due to binary name conflict with Delta agentic code editor.
+- Merge the `apt` agent skill into `install-step` and rename it to
+  `bootstrap-program`.
+- Reclassify Pi Coding Agent (`pi`) from `tui` to `cli`, so it is available to
+  coding agents in headless containers (it can be used programmatically).
+- Replace stale `docs/tools.md`, `docs/installation.md`, and
+  `docs/requirements.md` references with pointers to the corresponding sections
+  of the root `README.md` (the profile table, installation, and requirements
+  content moved out of `docs/`).
+- Tighten the `pkg/*` registry rule to cover TUI-only repos too, and reclassify
+  `pkg/docker.sh` and `pkg/hashicorp.sh` from `step` to `tui_step` so the `cli`
+  profile no longer registers repositories (Docker, HashiCorp) it never installs
+  from.
+- Disabled git-delta installation due to binary name conflict with Delta agentic
+  code editor.
 
 **Fixed**
 - `is reinit` inshellisense after every update, so stale caches are destroyed.
-- Correct the non-interactive install example (`make install --profile=gui` was rejected by `make`); use `./run/install --profile=gui` in `README.md` and `docs/development/debugging.md`.
-- Lint `run/version` in CI (it was missing from the ShellCheck workflow's file set) and align the documented `shellcheck` command in `AGENTS.md` with what CI lints (add `run/bootstrap` and `run/version`).
-- Document the `util/*` general-utilities block in the `run_install_steps` header comment (it was omitted from the sequence description).
+- Correct the non-interactive install example (`make install --profile=gui` was
+  rejected by `make`); use `./run/install --profile=gui` in `README.md` and
+  `docs/development/debugging.md`.
+- Lint `run/version` in CI (it was missing from the ShellCheck workflow's file
+  set) and align the documented `shellcheck` command in `AGENTS.md` with what CI
+  lints (add `run/bootstrap` and `run/version`).
+- Document the `util/*` general-utilities block in the `run_install_steps`
+  header comment (it was omitted from the sequence description).
 
 ## [1.7.1] - 2026-08-12
 
@@ -90,7 +126,8 @@ present in environments based on lightweight container images such as Debian
 Bookworm.
 
 **Added**
-- Install Vim (`vim-tiny`) in the `cli` profile, alongside Neovim's `tui` install.
+- Install Vim (`vim-tiny`) in the `cli` profile, alongside Neovim's `tui`
+  install.
 - Install less in the `cli` profile.
 - Install procps in the `cli` profile.
 - Install psmisc in the `cli` profile.
@@ -135,7 +172,8 @@ and various designs for the installation profiles.
 - Rename `./run/bootstrap` to `./run/install`.
 - Move `htop` to TUI installation profile.
 - Enable oh-my-posh auto-updates.
-- FFmpeg install no longer pulls in a MIDI soundfont (`--no-install-recommends`).
+- FFmpeg install no longer pulls in a MIDI soundfont
+  (`--no-install-recommends`).
 - Gate the Bruno, Microsoft, Mozilla, SourceGit, VSCodium, and Warp APT
   registries behind the GUI installation profile.
 - Run `editorconfig-checker` and `codespell` in CI.
