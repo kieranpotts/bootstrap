@@ -27,6 +27,7 @@ script installs.
 | `cursor-gui`                 |     ✅      |     ✅     |
 | `deja-dup`                   |     ✅      |     ✅     |
 | `delta`                      |     ✅      |     —      |
+| `diffie`                     |     ✅      |     —      |
 | `dig`                        |     ✅      |     —      |
 | `dive`                       |     ✅      |     —      |
 | `docker`                     |     ✅      |     ✅     |

@@ -85,6 +85,7 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `cursor-gui`                 | —   | —   | ✅  |
 | `deja-dup`                   | —   | —   | ✅  |
 | `delta`                      | —   | —   | ✅  |
+| `diffie`                     | —   | —   | ✅  |
 | `dig`                        | ✅  | ✅  | ✅  |
 | `dive`                       | —   | ✅  | ✅  |
 | `docker`                     | —   | ✅  | ✅  |

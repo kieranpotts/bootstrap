@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Install diffie (`diffie`), in the `gui` profile.
 - Install Winc (`winc`), in the `gui` profile.
 - Install Ghostscript (`gs`), via APT, in every profile.
 - Update OpenClaw in place with `openclaw update` when it is already installed,
