@@ -1,17 +1,27 @@
 #!/usr/bin/env bash
 
 #
-# Installs Hermes Agent.
+# Uninstall Hermes Agent (`hermes`).
+#
+# Hermes Agent was previously installed by its official installer script, which
+# checks out the code and downloads its tools into ~/.hermes, and writes the
+# `hermes` commands to ~/.local/bin.
+#
+# Its own uninstaller is used, without `--full`, so the user's configuration and
+# data in ~/.hermes are left in place.
 #
 # https://hermes-agent.nousresearch.com/
 #
 
-print_step "Installing Hermes Agent."
+print_step "Uninstalling Hermes Agent."
 
-# The `bash -s -- --skip-setup` pattern is the standard way to forward
-# arguments to a piped install script. `-s` tells Bash to read from
-# stdin, and `--` separates Bash's own flags from the arguments passed
-# to the script. This bypasses the Hermes Agent setup wizard.
+# The installer puts `hermes` in ~/.local/bin, which is not on PATH in a
+# non-interactive shell.
+export PATH="${HOME}/.local/bin:${PATH}"
 
-print_info "Downloading and running official Hermes Agent installer script."
-curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup
+if [[ -d "${HOME}/.hermes/hermes-agent" ]] && command -v hermes >/dev/null 2>&1; then
+  print_info "Running the Hermes Agent uninstaller, keeping your data."
+  hermes uninstall --yes
+else
+  print_info "Hermes Agent is not installed. Skipping."
+fi

@@ -50,7 +50,7 @@ script installs.
 | `git-lfs`                    |     ✅      |     ✅     |
 | `gnupg`                      |     ✅      |     ✅     |
 | `herdr`                      |     ✅      |     —      |
-| `hermes-agent`               |     ✅      |     ✅     |
+| `hermes-agent`               |     —       |     ✅     |
 | `htop`                       |     ✅      |     ✅     |
 | `hunk`                       |     ✅      |     —      |
 | `icoutils`                   |     ✅      |     ✅     |

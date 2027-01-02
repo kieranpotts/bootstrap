@@ -48,6 +48,7 @@ The following programs are uninstalled:
 - `cursor-cli` (your Cursor data is left in place)
 - `cursor-gui`, and its package registry (your Cursor data is left in place)
 - `grist-desktop` (documents and app settings are left in place)
+- `hermes-agent` (your Hermes configuration and data are left in place)
 - `jabba`, and the JDKs it installed (mise installs JDKs in its place)
 - `nvm`, and everything installed under it (mise installs Node.js and the npm
   CLIs in its place)
@@ -114,7 +115,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `git-lfs`                    | ✅  | ✅  | ✅  |
 | `gnupg`                      | ✅  | ✅  | ✅  |
 | `herdr`                      | —   | ✅  | ✅  |
-| `hermes-agent`               | —   | ✅  | ✅  |
 | `htop`                       | —   | ✅  | ✅  |
 | `hunk`                       | —   | ✅  | ✅  |
 | `icoutils`                   | ✅  | ✅  | ✅  |
