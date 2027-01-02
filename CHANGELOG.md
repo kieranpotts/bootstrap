@@ -2,27 +2,12 @@
 
 ## [Unreleased]
 
-- Stop installing Grist Desktop, and uninstall it via `./run/uninstall`.
-- Stop installing T3 Code, and uninstall it via `./run/uninstall`.
-- Stop installing Teams for Linux, and uninstall it and its package registry via
-  `./run/uninstall`.
-- Stop installing Cline, and uninstall it via `./run/uninstall`.
-- Stop installing Continue CLI, and uninstall it via `./run/uninstall`.
-- Stop installing Cursor CLI and the Cursor editor, and uninstall them via
-  `./run/uninstall`.
-- Stop installing Hermes Agent, and uninstall it via `./run/uninstall`.
-- Stop installing OpenClaw, and uninstall it via `./run/uninstall`.
-- Stop installing Qwen Code, and uninstall it via `./run/uninstall`.
-- Stop installing Warp, and uninstall it and its package registry via
-  `./run/uninstall`.
-- Stop installing SourceGit, and uninstall it and its package registry via
-  `./run/uninstall`.
-- Stop installing VSCodium, and uninstall it and its package registry via
-  `./run/uninstall`.
-- Stop installing VS Code Insiders, and uninstall it via `./run/uninstall`.
-- Stop installing PHP and phpenv, and uninstall them, including every PHP
-  version, via `./run/uninstall`.
-- Skip the Ollama installer when the latest version is already installed.
+- Stop installing Cline, Continue CLI, Cursor CLI, the Cursor editor,
+  Grist Desktop, Hermes Agent, OpenClaw, PHP, phpenv, Qwen Code, SourceGit,
+  T3 Code, Teams for Linux, VS Code Insiders, VSCodium, and Warp.
+- Remove these tools via `./run/uninstall`, including all PHP versions and the
+  package registries for SourceGit, Teams for Linux, VSCodium, and Warp.
+- Skip the Ollama installer when Ollama is up to date.
 
 ## [1.14.0] - 2027-01-02
 
