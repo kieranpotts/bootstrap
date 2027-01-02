@@ -1,20 +1,31 @@
-# Bootstrap program
+# Bootstrap
 
 The procedure for adding a tool to the bootstrap provisioning run, changing
 how an existing tool is installed, or removing one.
 
 The skill walks an agent through the whole change, not just writing the shell
-script.
+script. Start with a clean working tree, because the agent doesn't check for
+uncommitted changes.
 
 ## Interactivity
 
-This skill is interactive. The agent works out the target program and install
+**🤖🧑 Interactive** — The agent works out the target program and install
 profile from the context and environment, but asks you if either is in doubt. It
-also asks before it runs `./run/uninstall` to test a removal, because that
-removes programs from your machine.
+also asks before it runs `./run/install` on your machine, which upgrades every
+package, or `./run/uninstall`, which removes programs.
 
 For the install profile (`cli`, `tui`, or `gui`), the agent attempts to
 classify the program from its man page or upstream documentation.
+
+## Output
+
+**🔧 In place** — When you add a program, you get a step file under `run/inc/`,
+a call to it in the shared install sequence, and matching entries in
+`CHANGELOG.md`, `README.md`, and `NOTES.md`. When you remove one, its step file
+is rewritten to uninstall it, and is called from `./run/uninstall` instead.
+
+The agent lints the scripts with ShellCheck and reports whether it could
+smoke-test them. It leaves the changes uncommitted for you to review.
 
 ## How to invoke
 
@@ -33,16 +44,6 @@ classify the program from its man page or upstream documentation.
 > Review the apt calls in this install step.
 
 > Why does this package step prompt on a fresh machine?
-
-## Outcomes
-
-When you add a program, you get a step file under `run/inc/`, a call to it in
-the shared install sequence, and matching entries in `CHANGELOG.md`,
-`README.md`, and `NOTES.md`. When you remove one, its step file is rewritten to
-uninstall it, and is called from `./run/uninstall` instead.
-
-The agent lints the scripts with ShellCheck and says whether it could smoke-test
-them. It leaves the changes uncommitted for you to review.
 
 ## Recommended models
 

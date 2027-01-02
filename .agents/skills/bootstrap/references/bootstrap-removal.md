@@ -17,6 +17,11 @@ removal.
     survives. The first non-comment line becomes
     `print_step "Uninstalling <Program Name>."`.
 
+    `./run/uninstall` loads fewer helpers than `./run/install`. Only the
+    `print_*` functions, `step`, and `superdo` are available. The `gh_*`
+    helpers, `is_ubuntu_family`, and `${bashrc}` are not, and mise's shims are
+    not added to `PATH`.
+
     Guard each removal with a read-only check, so the step is a no-op on a
     machine where the program is absent — a fresh machine, or one that has
     already run `./run/uninstall`. Remove things in the reverse order they
