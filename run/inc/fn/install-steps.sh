@@ -113,7 +113,6 @@ run_install_steps() {
   gui_step "${inc_path}/app/deja-dup.sh"
   gui_step "${inc_path}/app/drawio.sh"
   gui_step "${inc_path}/app/dropbox.sh"
-  gui_step "${inc_path}/app/grist-desktop.sh"
   gui_step "${inc_path}/app/keepassxc.sh"
   gui_step "${inc_path}/app/mozilla-vpn.sh"
   gui_step "${inc_path}/app/obsidian.sh"

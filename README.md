@@ -43,6 +43,7 @@ The following programs are uninstalled:
 
 - `aider`
 - `claude` (the npm package only; the native binary is installed in its place)
+- `grist-desktop` (documents and app settings are left in place)
 - `jabba`, and the JDKs it installed (mise installs JDKs in its place)
 - `nvm`, and everything installed under it (mise installs Node.js and the npm
   CLIs in its place)
@@ -110,7 +111,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `git-delta`                  | ✅  | ✅  | ✅  |
 | `git-lfs`                    | ✅  | ✅  | ✅  |
 | `gnupg`                      | ✅  | ✅  | ✅  |
-| `grist-desktop`              | —   | —   | ✅  |
 | `herdr`                      | —   | ✅  | ✅  |
 | `hermes-agent`               | —   | ✅  | ✅  |
 | `htop`                       | —   | ✅  | ✅  |

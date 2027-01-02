@@ -69,6 +69,9 @@ inc_path="${repo_root}/run/inc"
 
 print_starting
 
+# Applications.
+step "${inc_path}/app/grist-desktop.sh"
+
 # Language runtime version managers.
 step "${inc_path}/exec/jabba.sh"
 step "${inc_path}/exec/nvm.sh"

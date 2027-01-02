@@ -49,7 +49,6 @@ script installs.
 | `git-delta`                  |     ✅      |     ✅     |
 | `git-lfs`                    |     ✅      |     ✅     |
 | `gnupg`                      |     ✅      |     ✅     |
-| `grist-desktop`              |     ✅      |     —      |
 | `herdr`                      |     ✅      |     —      |
 | `hermes-agent`               |     ✅      |     ✅     |
 | `htop`                       |     ✅      |     ✅     |
