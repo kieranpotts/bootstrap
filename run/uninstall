@@ -84,6 +84,7 @@ step "${inc_path}/exec/nvm.sh"
 # Dev tools.
 step "${inc_path}/dev/aider.sh"
 step "${inc_path}/dev/claude-npm.sh"
+step "${inc_path}/dev/cline.sh"
 
 # Print outcomes.
 print_finished

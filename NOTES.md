@@ -17,7 +17,7 @@ script installs.
 | `ca-certificates`            |     ✅      |     ✅     |
 | `chrome`                     |     ✅      |     ✅     |
 | `claude`                     |     ✅      |     ✅     |
-| `cline`                      |     ✅      |     ✅     |
+| `cline`                      |     —       |     ✅     |
 | `codespell`                  |     ✅      |     ✅     |
 | `continue`                   |     ✅      |     ✅     |
 | `copilot`                    |     ✅      |     ✅     |
