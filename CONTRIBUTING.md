@@ -4,7 +4,7 @@
 
 Documentation for developers and maintainers of this project. User-facing
 documentation — requirements, installation, and usage — is in the root-level
-[`README`](./README.md)
+[`README`](./README.md).
 
 > [!NOTE]
 > Sorry, this project is not open for external contributions at this time. These
@@ -14,4 +14,4 @@ documentation — requirements, installation, and usage — is in the root-level
   The local development workflow.
 
 - [**📜 Architecture decision records**](./docs/decisions/) \
-  An historical archive of key design and technical decisions.
+  A historical archive of key design and technical decisions.

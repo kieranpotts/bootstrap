@@ -1,6 +1,6 @@
 # Bootstrap
 
-Provisioning scripts for a standard local development environment on a
+Provisioning scripts for a standard local development environment on
 Debian-based Linux – including Ubuntu 24.04 LTS under WSL2.
 
 The scripts are idempotent – safe to re-run to pick up new changes.

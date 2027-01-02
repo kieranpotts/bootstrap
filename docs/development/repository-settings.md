@@ -18,7 +18,7 @@ it cannot change repository settings.
     - **Contents**: read
 
     - Write access to whichever sections are defined in `settings.yml`, eg.
-      **Issues** (for labels, milestones), **Environments**, **Pages**,
+      **Issues** (for labels and milestones), **Environments**, **Pages**,
       **Actions**, **Actions variables**, **Repository hooks**,
       **Secrets**, **Dependabot secrets**, **Codespaces secrets**,
       **Repository custom properties**, **Secret scanning alerts**. Grant

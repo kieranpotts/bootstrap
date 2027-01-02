@@ -14,7 +14,7 @@ ACCEPTED
 Docker Desktop was previously also installed on GUI machines, alongside the
 native Docker engine. On Linux, Docker Desktop runs its own daemon inside a VM
 and hijacks the active Docker CLI context — flipping it to `desktop-linux` while
-running, reverting it back to `default` when stopped. This conflicted with the
+running, switching it back to `default` when stopped. This conflicted with the
 native engine and broke tools that rely on the default daemon context, notably
 VS Code devcontainers, which failed to start whenever Docker Desktop was not
 running.

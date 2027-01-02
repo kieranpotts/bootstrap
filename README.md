@@ -35,9 +35,9 @@ See below for the list of tools installed in each profile.
 
 ## 🗑️ Uninstallation
 
-Programs that were installed by earlier versions of the bootstrapper, but are no
-longer, can be removed by running `make uninstall` or `./run/uninstall`. Each
-step is skipped if its program is not installed, so it is safe to re-run.
+Run `make uninstall` or `./run/uninstall` to remove programs the bootstrapper
+no longer installs. The script skips programs that are already absent, so you
+can safely run it again.
 
 The following programs are uninstalled:
 
@@ -46,26 +46,26 @@ The following programs are uninstalled:
 - `cline` (your Cline data is left in place)
 - `continue` (your Continue data is left in place)
 - `cursor-cli` (your Cursor data is left in place)
-- `cursor-gui`, and its package registry (your Cursor data is left in place)
+- `cursor-gui` and its package registry (your Cursor data is left in place)
 - `grist-desktop` (documents and app settings are left in place)
 - `hermes-agent` (your Hermes configuration and data are left in place)
-- `jabba`, and the JDKs it installed (mise installs JDKs in its place)
-- `nvm`, and everything installed under it (mise installs Node.js and the npm
+- `jabba` and the JDKs it installed (mise installs JDKs in its place)
+- `nvm` and everything installed under it (mise installs Node.js and the npm
   CLIs in its place)
 - `openclaw` (your OpenClaw configuration and data are left in place)
 - `php`, every version of it, and `phpenv`
 - `qwen-code` (your Qwen Code configuration and data are left in place)
-- `sourcegit`, and its package registry (your SourceGit data is left in place)
+- `sourcegit` and its package registry (your SourceGit data is left in place)
 - `t3code` (your T3 Code data and settings are left in place)
-- `teams-for-linux`, and its package registry (settings are left in place)
+- `teams-for-linux` and its package registry (settings are left in place)
 - `vscode-insiders` (your settings and extensions are left in place)
-- `vscodium`, and its package registry (your VSCodium data is left in place)
-- `warp`, and its package registry (your Warp data is left in place)
+- `vscodium` and its package registry (your VSCodium data is left in place)
+- `warp` and its package registry (your Warp data is left in place)
 
 ## 💻 Programs
 
-The following programs are installed. The profile names describe the shape of
-the target _environment_ rather than the format of the _programs_ themselves.
+The following programs are installed. Each profile describes the target
+_environment_ rather than the interface of the individual _programs_.
 
 - The `cli` profile installs a minimal toolset for simple, programmatic
   execution in headless environments. It is intended for use in devcontainers

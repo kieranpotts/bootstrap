@@ -3,8 +3,8 @@
 ## Drift
 
 I maintain a near-identical bootstrap script in a private repository for my
-consultancy business. This table documents divergence in what each bootstrap
-script installs.
+consultancy business. This table compares the programs the two scripts
+install.
 
 | Program                      | kieranpotts | hacksltd   |
 |------------------------------|-------------|------------|

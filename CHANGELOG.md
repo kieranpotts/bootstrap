@@ -16,10 +16,10 @@
 - Install Node.js and the JDKs via mise, instead of NVM and Jabba.
 - Uninstall NVM and Jabba, and everything installed under them, via
   `./run/uninstall`.
-- Install the Pi, Cline, Copilot, Hunk, Continue and Qwen Code CLIs through
+- Install the Pi, Cline, Copilot, Hunk, Continue, and Qwen Code CLIs through
   mise's npm backend, so that they stay available when the Node.js version
   changes.
-- Install inshellisense with NPM into `~/.local`, for the same reason.
+- Install inshellisense with npm into `~/.local`, for the same reason.
 - Fix mise not being activated, and inshellisense not starting, when the
   dotfiles' `local.bashrc` is in use.
 - Install diffie (`diffie`), in the `gui` profile.
@@ -31,7 +31,7 @@
 - Install DB Browser for SQLite (`sqlitebrowser`), via APT, in the `gui`
   profile.
 - Install Grist Desktop (`grist-desktop`), in the `gui` profile.
-- Renamed `bootstrap` agent skill.
+- Rename the `bootstrap` agent skill.
 - Bump pinned Node.js from v26.12.1 to v26.15.1, for the December 2026 security
   fixes.
 - Fix the HashiCorp registry step failing when the GnuPG trust database names
@@ -63,14 +63,14 @@
 
 ## [1.13.0] - 2026-10-29
 
-- Install Claude Code via the native installer, instead of as a global NPM
+- Install Claude Code via the native installer, instead of as a global npm
   package.
-- Uninstall the NPM package of Claude Code, from every NVM-managed Node.js
+- Uninstall the npm package of Claude Code, from every NVM-managed Node.js
   version.
 
 ## [1.12.0] - 2026-10-28
 
-- Print the GitHub Releases helpers' errors (eg. on hitting the API rate limit)
+- Print the GitHub Releases helpers' errors (eg. at the API rate limit)
   to stderr, so they show in the log instead of being swallowed by the calling
   step's `$(...)`.
 - Stop piping `gh_latest_tag`/`gh_latest_release_tag` through `sed` in install
@@ -98,7 +98,7 @@
 
 ## [1.9.1] - 2026-10-05
 
-- Remove debugging flag
+- Remove the debugging flag.
 
 ## [1.9.0] - 2026-10-05
 
@@ -132,8 +132,8 @@
   `pkg/docker.sh` and `pkg/hashicorp.sh` from `step` to `tui_step` so the `cli`
   profile no longer registers repositories (Docker, HashiCorp) it never installs
   from.
-- Disabled git-delta installation due to binary name conflict with Delta agentic
-  code editor.
+- Disable git-delta installation because its binary name conflicts with the
+  Delta agentic code editor.
 
 **Fixed**
 - `is reinit` inshellisense after every update, so stale caches are destroyed.
@@ -175,10 +175,9 @@ Bookworm.
 
 ## [1.6.0] - 2026-08-10
 
-This release focused on extensive refactoring. In addition to the final
-featureset, experimental changes including introducing per-tool install
-prompts (ultimately rejected), a sibling `./run/update` script (also rejected),
-and various designs for the installation profiles.
+This release focused on extensive refactoring. Experiments included
+per-tool install prompts (ultimately rejected), a sibling `./run/update`
+script (also rejected), and various designs for the installation profiles.
 
 **Added**
 - Add required installation `--profile`, must be one of: `cli`, `tui`, `gui`.
@@ -192,8 +191,8 @@ and various designs for the installation profiles.
 - Install `lazynpm`.
 - Install Rust and Cargo via Rustup.
 - Install `amdgpu_top`.
-- Install Orca screen reader
-- Install Pied (UI for Piper)
+- Install the Orca screen reader.
+- Install Pied (UI for Piper).
 - Install Voxd.
 - Install LiteLLM.
 - Install docker-credential-pass and wire it up as a `docker pass` CLI plugin.
@@ -214,8 +213,8 @@ and various designs for the installation profiles.
 - Add guard to protect against injection of `.npmrc` settings that are
   incompatible with NVM.
 - `step()` now explicitly turns `-u`/`pipefail` back off inside the per-step
-  sub-shell. Bash sub-shells inherit every option from the parent shell, so the
-  entry point's fully-strict mode (`set -euo pipefail`) was leaking into
+  subshell. Bash subshells inherit every option from the parent shell, so the
+  entry point's fully strict mode (`set -euo pipefail`) was leaking into
   every step. This had consequences when subsequent steps did things like
   re-source the user's real `~/.bashrc` and fail on an unset variable
   referenced by a third-party init script (eg. for inshellisense).
@@ -261,7 +260,7 @@ my private enterprise account.
 - Install Frame0.
 - Install Hermes Agent.
 - Install Insomnia.
-- Install Jetbrains Toolbox.
+- Install JetBrains Toolbox.
 - Install LM Studio.
 - Install Ollama.
 - Install Open Web UI.
@@ -311,8 +310,8 @@ was not running. The native engine alone is simpler and avoids the conflict.
 ## [1.3.3] - 2026-06-08
 
 **Fixed**
-- Fix nbound variables.
-- Fix reading of ubuntu package registries from plain debian distros.
+- Fix unbound variables.
+- Fix reading of Ubuntu package registries from plain Debian distros.
 
 **Improved**
 - Skip some package registries required only for GUI apps.
@@ -325,12 +324,12 @@ was not running. The native engine alone is simpler and avoids the conflict.
 ## [1.3.1] - 2026-06-08
 
 **Fixed**
-- Fix system check (failed on Debian bookworm).
+- Fix system check (failed on Debian Bookworm).
 
 ## [1.3.0] - 2026-06-08
 
 **Added**
-- Add `--gui` feature toggle to opt-in to GUI program installs.
+- Add `--gui` feature toggle to opt in to GUI program installs.
 - Install Ghostty.
 - Install `ripgrep`.
 - Install GitHub CLI (`gh`).

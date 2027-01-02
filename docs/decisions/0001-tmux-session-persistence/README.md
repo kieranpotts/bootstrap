@@ -12,8 +12,8 @@ ACCEPTED
 ## Context
 
 The `devtools` repo's `tmux.conf` uses two TPM plugins to persist `tmux`
-sessions across reboots. Without these TPM plugins, the `tmux` server, and
-everything running inside it, does not survive a restart.
+sessions across reboots. Without these TPM plugins, the `tmux` server and
+everything running inside it do not survive a restart.
 
 - `tmux-resurrect` saves session/window/pane layout and working
   directories to disk, and can restore them on demand.
@@ -30,7 +30,7 @@ windows, panes, layout, scrollback, and the running command line, and restores
 by replaying that metadata through an interactive fuzzy-search picker. It has
 its own autosave daemon, comparable to continuum's, and an optional "restore on
 tmux startup" hook. It does not use CRIU or any real process-state
-check-pointing. A "resumed" command is re-run from scratch, with prior
+checkpointing. A "resumed" command is re-run from scratch, with prior
 scrollback pasted back in.
 
 ## Decision
