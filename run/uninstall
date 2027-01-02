@@ -71,6 +71,7 @@ print_starting
 
 # Applications.
 step "${inc_path}/app/grist-desktop.sh"
+step "${inc_path}/app/t3code.sh"
 
 # Language runtime version managers.
 step "${inc_path}/exec/jabba.sh"

@@ -109,7 +109,6 @@ script installs.
 | `sqlitebrowser`              |     ✅      |     —      |
 | `ssh`                        |     ✅      |     —      |
 | `tar`                        |     ✅      |     ✅     |
-| `t3code`                     |     ✅      |     —      |
 | `teams-for-linux`            |     ✅      |     —      |
 | `terraform`                  |     ✅      |     ✅     |
 | `tmux`                       |     ✅      |     ✅     |

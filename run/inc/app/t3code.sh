@@ -1,50 +1,58 @@
 #!/usr/bin/env bash
 
 #
-# Install T3 Code, a minimal GUI for coding agents.
+# Uninstall T3 Code (`t3code`).
 #
-# https://t3.codes/
+# T3 Code was previously installed from the .deb package of its latest release.
+# The app then writes more files into the home directory: a `t3` command, a
+# desktop entry that handles `t3code:` links, and a cache.
+#
+# The user's own data is left in place: "~/.t3" (other than its `t3` command),
+# and the app's settings in "~/.config/t3code*".
+#
 # https://github.com/pingdotgg/t3code
 #
 
-print_step "Installing T3 Code."
+print_step "Uninstalling T3 Code."
 
-# Use dpkg to check the installed version, since dpkg is authoritative for
-# anything installed via a .deb package.
-installed_version=""
 if dpkg -s t3code >/dev/null 2>&1; then
-  installed_version=$(dpkg -s t3code | grep -oP 'Version: \K[^ ]+')
+  print_info "Uninstalling t3code via APT."
+  superdo apt-get purge -y t3code
+else
+  print_info "T3 Code is not installed. Skipping."
 fi
 
-# Find the AMD64 .deb asset URL from the latest release, then extract the
-# version number from its filename.
-deb_url=$(gh_asset_url pingdotgg/t3code 'T3-Code-.*-amd64\.deb$')
-latest_version=$(echo "${deb_url}" | grep -Po 'T3-Code-\K[0-9]+\.[0-9]+\.[0-9]+')
+# The `t3` command, and the symlink to it on the PATH. Only remove a symlink
+# that points at T3 Code's own command.
+t3_command="${HOME}/.t3/bin/t3"
+t3_link="${HOME}/.local/bin/t3"
 
-print_info "Latest available version of T3 Code is v${latest_version}."
+if [[ -L "${t3_link}" && "$(readlink "${t3_link}")" == "${t3_command}" ]]; then
+  print_info "Removing ${t3_link}."
+  rm -f "${t3_link}"
+fi
 
-if [[ -z "${latest_version}" ]]; then
-  print_error "Failed to retrieve the latest version of T3 Code. Skipping."
-elif [[ "${installed_version}" == "${latest_version}" ]]; then
-  print_info "Latest version of T3 Code, v${latest_version}, is already installed. Skipping."
-else
+if [[ -f "${t3_command}" ]]; then
+  print_info "Removing ${t3_command}."
+  rm -f "${t3_command}"
+fi
 
-  print_info "Installing/updating T3 Code from .deb package."
+for path in \
+  "${HOME}/.local/share/applications/com.t3tools.T3Code.desktop" \
+  "${HOME}/.local/share/icons/com.t3tools.T3Code.desktop.png" \
+  "${HOME}/.local/share/com.t3tools.T3Code" \
+  "${HOME}/.cache/t3code"; do
+  if [[ -e "${path}" ]]; then
+    print_info "Removing ${path}."
+    rm -rf "${path}"
+  fi
+done
 
-  # Remember the current working directory, so we can change back here later.
-  cwd=$(pwd)
+# Forget T3 Code as the handler of `t3code:` links.
+mimeapps="${HOME}/.config/mimeapps.list"
+pattern='^x-scheme-handler/t3code=com\.t3tools\.T3Code\.desktop;?$'
 
-  tmp_dir=$(mktemp -d)
-  cd "${tmp_dir}" || true
-
-  wget -q "${deb_url}"
-
-  # Fix (-f) any broken dependencies.
-  superdo apt-get install -f -y ./T3-Code-*-amd64.deb
-
-  cd "${cwd}" || true
-  rm -rf "${tmp_dir}"
-
-  print_success "T3 Code installed successfully."
-
+if [[ -f "${mimeapps}" ]] && grep -qE "${pattern}" "${mimeapps}"; then
+  print_info "Removing T3 Code from ${mimeapps}."
+  sed -i --follow-symlinks -E "\#${pattern}#d" "${mimeapps}"
 fi
