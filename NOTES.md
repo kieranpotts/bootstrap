@@ -19,7 +19,7 @@ script installs.
 | `claude`                     |     ✅      |     ✅     |
 | `cline`                      |     —       |     ✅     |
 | `codespell`                  |     ✅      |     ✅     |
-| `continue`                   |     ✅      |     ✅     |
+| `continue`                   |     —       |     ✅     |
 | `copilot`                    |     ✅      |     ✅     |
 | `ctop`                       |     ✅      |     ✅     |
 | `curl`                       |     ✅      |     ✅     |

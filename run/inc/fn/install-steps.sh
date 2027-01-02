@@ -129,7 +129,6 @@ run_install_steps() {
   gui_step "${inc_path}/dev/bruno.sh"
   tui_step "${inc_path}/dev/claude.sh"
   cli_step "${inc_path}/dev/codespell.sh"
-  tui_step "${inc_path}/dev/continue.sh"
   tui_step "${inc_path}/dev/copilot.sh"
   tui_step "${inc_path}/dev/ctop.sh"
   tui_step "${inc_path}/dev/cursor-cli.sh"

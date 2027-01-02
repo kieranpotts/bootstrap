@@ -44,6 +44,7 @@ The following programs are uninstalled:
 - `aider`
 - `claude` (the npm package only; the native binary is installed in its place)
 - `cline` (your Cline data is left in place)
+- `continue` (your Continue data is left in place)
 - `grist-desktop` (documents and app settings are left in place)
 - `jabba`, and the JDKs it installed (mise installs JDKs in its place)
 - `nvm`, and everything installed under it (mise installs Node.js and the npm
@@ -83,7 +84,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `chrome`                     | —   | —   | ✅  |
 | `claude`                     | —   | ✅  | ✅  |
 | `codespell`                  | ✅  | ✅  | ✅  |
-| `continue`                   | —   | ✅  | ✅  |
 | `copilot`                    | —   | ✅  | ✅  |
 | `ctop`                       | —   | ✅  | ✅  |
 | `curl`                       | ✅  | ✅  | ✅  |
