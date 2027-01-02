@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
 
 #
-# Installs Qwen Code.
+# Uninstall Qwen Code (`qwen`).
 #
-# Usage:
-#   qwen --auth-type openai --model qwen3.6
+# Qwen Code was previously installed as a global npm package,
+# `@qwen-code/qwen-code`, through mise. mise itself, and Node.js, are left in
+# place.
 #
-# This skips the cloud auth screen and loads a local Ollama model - which
-# must be configured in ~/.qwen/settings.json.
+# The user's own configuration and data, in ~/.qwen, is left in place.
 #
 # https://qwen.ai/qwencode
 #
 
-print_step "Installing Qwen Code."
+print_step "Uninstalling Qwen Code."
 
-print_info "Installing/updating Qwen Code globally via mise."
-mise use --global "npm:@qwen-code/qwen-code[allow_builds=true]@latest"
-
-qwen --version
+if command -v mise >/dev/null 2>&1 && [[ -n "$(mise ls --installed npm:@qwen-code/qwen-code 2>/dev/null)" ]]; then
+  print_info "Uninstalling Qwen Code via mise."
+  mise unuse --global npm:@qwen-code/qwen-code
+  mise uninstall --all npm:@qwen-code/qwen-code
+else
+  print_info "Qwen Code is not installed. Skipping."
+fi

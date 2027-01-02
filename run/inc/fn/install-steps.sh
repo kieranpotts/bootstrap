@@ -162,7 +162,6 @@ run_install_steps() {
   cli_step "${inc_path}/dev/pi.sh"
   gui_step "${inc_path}/dev/postman.sh"
   cli_step "${inc_path}/dev/pre-commit.sh"
-  tui_step "${inc_path}/dev/qwen-code.sh"
   cli_step "${inc_path}/dev/shellcheck.sh"
   cli_step "${inc_path}/dev/skills-ref.sh"
   gui_step "${inc_path}/dev/sourcegit.sh"

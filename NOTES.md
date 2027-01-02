@@ -96,7 +96,7 @@ script installs.
 | `proton-vpn`                 |     ✅      |     ✅     |
 | `psmisc`                     |     ✅      |     —      |
 | `python`                     |     ✅      |     ✅     |
-| `qwen-code`                  |     ✅      |     ✅     |
+| `qwen-code`                  |     —       |     ✅     |
 | `ripgrep`                    |     ✅      |     ✅     |
 | `rocm`                       |     ✅      |     —      |
 | `rsync`                      |     ✅      |     —      |

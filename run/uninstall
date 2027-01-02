@@ -90,6 +90,7 @@ step "${inc_path}/dev/cursor-cli.sh"
 step "${inc_path}/dev/cursor-gui.sh"
 step "${inc_path}/dev/hermes-agent.sh"
 step "${inc_path}/dev/openclaw.sh"
+step "${inc_path}/dev/qwen-code.sh"
 
 # Print outcomes.
 print_finished
