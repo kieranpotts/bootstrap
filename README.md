@@ -53,6 +53,7 @@ The following programs are uninstalled:
 - `nvm`, and everything installed under it (mise installs Node.js and the npm
   CLIs in its place)
 - `openclaw` (your OpenClaw configuration and data are left in place)
+- `php`, every version of it, and `phpenv`
 - `qwen-code` (your Qwen Code configuration and data are left in place)
 - `sourcegit`, and its package registry (your SourceGit data is left in place)
 - `t3code` (your T3 Code data and settings are left in place)
@@ -154,7 +155,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `opencode`                   | —   | ✅  | ✅  |
 | `orca`                       | —   | —   | ✅  |
 | `pass`                       | —   | ✅  | ✅  |
-| `php`                        | —   | ✅  | ✅  |
 | `pi`                         | ✅  | ✅  | ✅  |
 | `pied`                       | —   | —   | ✅  |
 | `ping`                       | ✅  | ✅  | ✅  |

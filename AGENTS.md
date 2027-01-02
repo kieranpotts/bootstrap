@@ -42,7 +42,7 @@ see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
 
 - **`run/inc/util/`** — General utilities (curl, git, gnupg, wget, …).
 
-- **`run/inc/exec/`** — Language runtimes (Node, JDK, PHP, Python).
+- **`run/inc/exec/`** — Language runtimes (Node, JDK, Python, Rust).
 
 - **`run/inc/pkg/`** — Third-party APT repository registration.
 

@@ -25,12 +25,7 @@ jobs:
       # `run/uninstall`, `run/bootstrap`, and `run/version`). The project's
       # `.shellcheckrc` is picked up automatically.
       #
-      # `--severity=warning` is the strictest threshold the codebase currently
-      # passes. The two remaining findings below that threshold are both
-      # SC2016 in `run/inc/exec/php.sh`, and both are deliberate: they write
-      # literal lines into `.bashrc` that must expand when that file is
-      # sourced, not when this script runs. Ratcheting up to `info` would
-      # therefore require suppressing them first.
+      # Only findings of `warning` severity and above fail the run.
       - name: Run ShellCheck
         run: |
           find run -type f \

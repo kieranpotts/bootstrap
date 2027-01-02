@@ -85,7 +85,6 @@ script installs.
 | `open-webui`                 |     ✅      |     ✅     |
 | `orca`                       |     ✅      |     —      |
 | `pass`                       |     ✅      |     ✅     |
-| `php`                        |     ✅      |     —      |
 | `pi`                         |     ✅      |     ✅     |
 | `pied`/`piper`               |     ✅      |     —      |
 | `ping`                       |     ✅      |     —      |
