@@ -115,7 +115,7 @@ script installs.
 | `vim` (tiny)                 |     ✅      |     —      |
 | `voxd`                       |     ✅      |     —      |
 | `vscode`                     |     ✅      |     ✅     |
-| `vscode-insiders`            |     ✅      |     ✅     |
+| `vscode-insiders`            |     —       |     ✅     |
 | `vscodium`                   |     —       |     ✅     |
 | `warp`                       |     —       |     ✅     |
 | `wget`                       |     ✅      |     ✅     |

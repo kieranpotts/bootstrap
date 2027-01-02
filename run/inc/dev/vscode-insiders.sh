@@ -1,38 +1,31 @@
 #!/usr/bin/env bash
 
 #
-# Install Visual Studio Code Insiders.
+# Uninstall Visual Studio Code Insiders (`code-insiders`).
+#
+# VS Code Insiders was previously installed from its .deb package, downloaded
+# from Microsoft's update servers.
+#
+# Microsoft's signing key and VS Code registry are kept, because VS Code and
+# Edge still use them (see `pkg/microsoft.sh`). The user's own settings and
+# extensions are left in place.
 #
 # https://code.visualstudio.com/insiders/
 # https://github.com/microsoft/vscode/
 #
 
-print_step "Installing Visual Studio Code Insiders."
+print_step "Uninstalling Visual Studio Code Insiders."
 
-# VS Code Insiders is installed from the latest available Debian package,
-# downloaded directly from Microsoft's update servers. The download URL always
-# resolves to the latest build, so this script will replace whatever version
-# is currently installed with the latest nightly build – no version checks
-# will be done.
+if dpkg -s code-insiders >/dev/null 2>&1; then
 
-# Create a temporary directory as a target for the Debian package download.
-tmp_dir=$(mktemp -d)
+  # By default, removing the package also deletes the VS Code registry and
+  # Microsoft's signing key. Tell it that it does not own them.
+  echo "code-insiders code-insiders/add-microsoft-repo boolean false" \
+    | superdo debconf-set-selections
 
-# Download the latest VS Code Insiders Debian package.
-download_url="https://update.code.visualstudio.com/latest/linux-deb-x64/insider"
-wget \
-  -O "${tmp_dir}/code-insiders-amd64.deb" \
-  "${download_url}"
+  print_info "Uninstalling code-insiders via APT."
+  superdo apt-get purge -y code-insiders
 
-if [[ ! -f "${tmp_dir}/code-insiders-amd64.deb" ]]; then
-  print_error "Failed to download VS Code Insiders package."
-  exit 1
+else
+  print_info "VS Code Insiders is not installed. Skipping."
 fi
-
-# Install from local Debian package.
-superdo apt-get install -y "${tmp_dir}/code-insiders-amd64.deb"
-
-# Remove the temporary directory and all its contents.
-rm -rf "${tmp_dir}"
-
-print_success "VS Code Insiders installed successfully."

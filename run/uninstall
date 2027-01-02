@@ -89,6 +89,7 @@ step "${inc_path}/dev/hermes-agent.sh"
 step "${inc_path}/dev/openclaw.sh"
 step "${inc_path}/dev/qwen-code.sh"
 step "${inc_path}/dev/sourcegit.sh"
+step "${inc_path}/dev/vscode-insiders.sh"
 step "${inc_path}/dev/vscodium.sh"
 step "${inc_path}/dev/warp.sh"
 

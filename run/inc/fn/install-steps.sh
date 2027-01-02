@@ -166,7 +166,6 @@ run_install_steps() {
   cli_step "${inc_path}/dev/tmux.sh"
   cli_step "${inc_path}/dev/vim.sh"
   gui_step "${inc_path}/dev/vscode.sh"
-  gui_step "${inc_path}/dev/vscode-insiders.sh"
   gui_step "${inc_path}/dev/zed.sh"
   tui_step "${inc_path}/dev/zellij.sh"
 

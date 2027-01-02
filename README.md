@@ -57,6 +57,7 @@ The following programs are uninstalled:
 - `sourcegit`, and its package registry (your SourceGit data is left in place)
 - `t3code` (your T3 Code data and settings are left in place)
 - `teams-for-linux`, and its package registry (settings are left in place)
+- `vscode-insiders` (your settings and extensions are left in place)
 - `vscodium`, and its package registry (your VSCodium data is left in place)
 - `warp`, and its package registry (your Warp data is left in place)
 
@@ -181,7 +182,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `vim`                        | ✅  | ✅  | ✅  |
 | `voxd`                       | —   | —   | ✅  |
 | `vscode`                     | —   | —   | ✅  |
-| `vscode-insiders`            | —   | —   | ✅  |
 | `wget`                       | ✅  | ✅  | ✅  |
 | `winc`                       | —   | —   | ✅  |
 | `xpdf-reader`                | —   | ✅  | ✅  |

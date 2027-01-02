@@ -19,6 +19,7 @@
   `./run/uninstall`.
 - Stop installing VSCodium, and uninstall it and its package registry via
   `./run/uninstall`.
+- Stop installing VS Code Insiders, and uninstall it via `./run/uninstall`.
 - Skip the Ollama installer when the latest version is already installed.
 
 ## [1.14.0] - 2027-01-02
