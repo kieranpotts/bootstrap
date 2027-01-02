@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2027-01-02
+
 - Stop installing Cline, Continue CLI, Cursor CLI, the Cursor editor,
   Grist Desktop, Hermes Agent, OpenClaw, PHP, phpenv, Qwen Code, SourceGit,
   T3 Code, Teams for Linux, VS Code Insiders, VSCodium, and Warp.
