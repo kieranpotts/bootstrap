@@ -9,6 +9,7 @@
 - Install DB Browser for SQLite (`sqlitebrowser`), via APT, in the `gui`
   profile.
 - Install Grist Desktop (`grist-desktop`), in the `gui` profile.
+- Renamed `bootstrap` agent skill.
 
 ## [1.13.2] - 2026-10-29
 

@@ -1,5 +1,5 @@
 ---
-name: bootstrap-program
+name: bootstrap
 description: >-
   Add, change, or remove a program in the bootstrap provisioning run. Use this
   skill when the user says something like "add <program> to the bootstrap",
@@ -27,7 +27,7 @@ Removing a program is not just deleting its install step. Machines provisioned
 by earlier versions of the bootstrap still have it, so its step file is
 rewritten to uninstall the program, and called from `./run/uninstall` instead of
 `run_install_steps`. See the
-[removal steps](./references/bootstrap-program-removal.md).
+[removal steps](./references/bootstrap-removal.md).
 
 ## Parameters
 
@@ -89,7 +89,7 @@ Ask the user if a required input is missing or ambiguous.
 
 These steps are written for adding a program. To modify an existing step, edit
 its file and re-run the relevant steps. To remove one, read and follow the
-[removal steps](./references/bootstrap-program-removal.md) instead.
+[removal steps](./references/bootstrap-removal.md) instead.
 
 1.  Determine the target profile: `cli`, `tui`, or `gui`.
 
@@ -410,6 +410,6 @@ its file and re-run the relevant steps. To remove one, read and follow the
 
 ## References
 
-- [Removal steps](./references/bootstrap-program-removal.md) — Read when the
+- [Removal steps](./references/bootstrap-removal.md) — Read when the
   operation is a removal. Covers the uninstall step, the call from
   `./run/uninstall`, and the docs to update, with an example.

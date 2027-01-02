@@ -170,7 +170,7 @@ see <https://hub.docker.com/r/kieranpotts/docker-devcontainer>.
 The following skills, scoped to this project, are installed in the
 `.agents/skills/` directory:
 
-- [`.agents/skills/bootstrap-program/SKILL.md`](./.agents/skills/bootstrap-program/SKILL.md).
+- [`.agents/skills/bootstrap/SKILL.md`](./.agents/skills/bootstrap/SKILL.md).
   Add, change, or remove a tool in the bootstrap scripts, and apply this
   project's conventions for invoking APT from them.
 
