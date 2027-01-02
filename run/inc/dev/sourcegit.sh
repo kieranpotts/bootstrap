@@ -1,15 +1,22 @@
 #!/usr/bin/env bash
 
 #
-# Install SourceGit, an OpenSource Git GUI client.
+# Uninstall SourceGit (`sourcegit`).
 #
-# Depends on package registry being configured via `pkg/sourcegit.sh`.
+# SourceGit was previously installed via APT, from the package registry that
+# `pkg/sourcegit.sh` removes.
+#
+# The user's own settings and data, in ~/.sourcegit, are left in place.
 #
 # https://sourcegit-scm.github.io/
 # https://github.com/sourcegit-scm/sourcegit
 #
 
-print_step "Installing SourceGit."
+print_step "Uninstalling SourceGit."
 
-print_info "Installing/updating sourcegit via APT."
-superdo apt-get install -y sourcegit
+if dpkg -s sourcegit >/dev/null 2>&1; then
+  print_info "Uninstalling sourcegit via APT."
+  superdo apt-get purge -y sourcegit
+else
+  print_info "SourceGit is not installed. Skipping."
+fi

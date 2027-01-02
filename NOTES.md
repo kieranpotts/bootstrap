@@ -104,7 +104,7 @@ script installs.
 | `shellcheck`                 |     ✅      |     ✅     |
 | `skills-ref`                 |     ✅      |     ✅     |
 | `software-properties-common` |     ✅      |     ✅     |
-| `sourcegit`                  |     ✅      |     ✅     |
+| `sourcegit`                  |     —       |     ✅     |
 | `sqlite3`                    |     ✅      |     —      |
 | `sqlitebrowser`              |     ✅      |     —      |
 | `ssh`                        |     ✅      |     —      |

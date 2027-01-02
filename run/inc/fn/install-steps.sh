@@ -61,7 +61,6 @@ run_install_steps() {
   gui_step "${inc_path}/pkg/microsoft.sh"
   step "${inc_path}/pkg/mise.sh"
   gui_step "${inc_path}/pkg/mozilla.sh"
-  gui_step "${inc_path}/pkg/sourcegit.sh"
   gui_step "${inc_path}/pkg/vscodium.sh"
 
   # Refresh package lists with the new repositories, then upgrade everything
@@ -163,7 +162,6 @@ run_install_steps() {
   cli_step "${inc_path}/dev/pre-commit.sh"
   cli_step "${inc_path}/dev/shellcheck.sh"
   cli_step "${inc_path}/dev/skills-ref.sh"
-  gui_step "${inc_path}/dev/sourcegit.sh"
   cli_step "${inc_path}/dev/sqlite3.sh"
   gui_step "${inc_path}/dev/sqlitebrowser.sh"
   cli_step "${inc_path}/dev/tmux.sh"

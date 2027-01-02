@@ -1,22 +1,21 @@
 #!/usr/bin/env bash
 
 #
-# Add SourceGit's package registry (hosted on Codeberg) to APT.
+# Remove SourceGit's package registry (hosted on Codeberg) from APT.
+#
+# The registry, and its signing key, were previously added so that SourceGit
+# could be installed via APT. See `dev/sourcegit.sh`.
 #
 # https://github.com/sourcegit-scm/sourcegit
 #
 
-print_step "Adding SourceGit's package registry."
+print_step "Removing SourceGit's package registry."
 
-if [[ -f /etc/apt/keyrings/sourcegit.asc ]] && [[ -f /etc/apt/sources.list.d/sourcegit.list ]]; then
-  print_info "SourceGit's package registry is already configured. Skipping."
-  return 0
-fi
-
-# Add SourceGit's registry signing key.
-curl -fsSL https://codeberg.org/api/packages/yataro/debian/repository.key | superdo tee /etc/apt/keyrings/sourcegit.asc > /dev/null
-
-# Add the SourceGit registry.
-echo "deb [signed-by=/etc/apt/keyrings/sourcegit.asc, arch=amd64,arm64] https://codeberg.org/api/packages/yataro/debian generic main" | superdo tee /etc/apt/sources.list.d/sourcegit.list > /dev/null
-
-print_success "SourceGit's package registry added to APT sources."
+for file in \
+  /etc/apt/sources.list.d/sourcegit.list \
+  /etc/apt/keyrings/sourcegit.asc; do
+  if [[ -f "${file}" ]]; then
+    print_info "Removing ${file}."
+    superdo rm -f "${file}"
+  fi
+done

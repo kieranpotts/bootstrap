@@ -54,6 +54,7 @@ The following programs are uninstalled:
   CLIs in its place)
 - `openclaw` (your OpenClaw configuration and data are left in place)
 - `qwen-code` (your Qwen Code configuration and data are left in place)
+- `sourcegit`, and its package registry (your SourceGit data is left in place)
 - `t3code` (your T3 Code data and settings are left in place)
 - `teams-for-linux`, and its package registry (settings are left in place)
 - `warp`, and its package registry (your Warp data is left in place)
@@ -169,7 +170,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `shellcheck`                 | ✅  | ✅  | ✅  |
 | `skills-ref`                 | ✅  | ✅  | ✅  |
 | `software-properties-common` | ✅  | ✅  | ✅  |
-| `sourcegit`                  | —   | —   | ✅  |
 | `sqlite3`                    | ✅  | ✅  | ✅  |
 | `sqlitebrowser`              | —   | —   | ✅  |
 | `ssh`                        | ✅  | ✅  | ✅  |
