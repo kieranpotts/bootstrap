@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Skip the Ollama installer when the latest version is already installed.
+
 ## [1.14.0] - 2027-01-02
 
 - Install Node.js and the JDKs via mise, instead of NVM and Jabba.
