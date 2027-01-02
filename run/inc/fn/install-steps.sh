@@ -63,7 +63,6 @@ run_install_steps() {
   gui_step "${inc_path}/pkg/mozilla.sh"
   gui_step "${inc_path}/pkg/sourcegit.sh"
   gui_step "${inc_path}/pkg/vscodium.sh"
-  gui_step "${inc_path}/pkg/warp.sh"
 
   # Refresh package lists with the new repositories, then upgrade everything
   # (base system + anything newly available via the added repos).
@@ -172,7 +171,6 @@ run_install_steps() {
   gui_step "${inc_path}/dev/vscode.sh"
   gui_step "${inc_path}/dev/vscode-insiders.sh"
   gui_step "${inc_path}/dev/vscodium.sh"
-  gui_step "${inc_path}/dev/warp.sh"
   gui_step "${inc_path}/dev/zed.sh"
   tui_step "${inc_path}/dev/zellij.sh"
 

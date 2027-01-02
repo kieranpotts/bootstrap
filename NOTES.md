@@ -117,7 +117,7 @@ script installs.
 | `vscode`                     |     ✅      |     ✅     |
 | `vscode-insiders`            |     ✅      |     ✅     |
 | `vscodium`                   |     ✅      |     ✅     |
-| `warp`                       |     ✅      |     ✅     |
+| `warp`                       |     —       |     ✅     |
 | `wget`                       |     ✅      |     ✅     |
 | `winc`                       |     ✅      |     —      |
 | `xpdf-reader`                |     ✅      |     ✅     |

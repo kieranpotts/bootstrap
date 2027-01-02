@@ -74,9 +74,6 @@ step "${inc_path}/app/grist-desktop.sh"
 step "${inc_path}/app/t3code.sh"
 step "${inc_path}/app/teams-for-linux.sh"
 
-# Package registries.
-step "${inc_path}/pkg/teams-for-linux.sh"
-
 # Language runtime version managers.
 step "${inc_path}/exec/jabba.sh"
 step "${inc_path}/exec/nvm.sh"
@@ -91,6 +88,11 @@ step "${inc_path}/dev/cursor-gui.sh"
 step "${inc_path}/dev/hermes-agent.sh"
 step "${inc_path}/dev/openclaw.sh"
 step "${inc_path}/dev/qwen-code.sh"
+step "${inc_path}/dev/warp.sh"
+
+# Package registries.
+step "${inc_path}/pkg/teams-for-linux.sh"
+step "${inc_path}/pkg/warp.sh"
 
 # Print outcomes.
 print_finished

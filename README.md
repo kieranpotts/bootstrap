@@ -56,6 +56,7 @@ The following programs are uninstalled:
 - `qwen-code` (your Qwen Code configuration and data are left in place)
 - `t3code` (your T3 Code data and settings are left in place)
 - `teams-for-linux`, and its package registry (settings are left in place)
+- `warp`, and its package registry (your Warp data is left in place)
 
 ## 💻 Programs
 
@@ -181,7 +182,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `vscode`                     | —   | —   | ✅  |
 | `vscode-insiders`            | —   | —   | ✅  |
 | `vscodium`                   | —   | —   | ✅  |
-| `warp`                       | —   | —   | ✅  |
 | `wget`                       | ✅  | ✅  | ✅  |
 | `winc`                       | —   | —   | ✅  |
 | `xpdf-reader`                | —   | ✅  | ✅  |
