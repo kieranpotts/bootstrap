@@ -158,7 +158,6 @@ run_install_steps() {
   tui_step "${inc_path}/dev/neovim.sh"
   tui_step "${inc_path}/dev/oh-my-posh.sh"
   tui_step "${inc_path}/dev/ollama.sh"
-  tui_step "${inc_path}/dev/openclaw.sh"
   tui_step "${inc_path}/dev/opencode.sh"
   cli_step "${inc_path}/dev/pi.sh"
   gui_step "${inc_path}/dev/postman.sh"

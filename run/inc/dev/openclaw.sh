@@ -1,30 +1,41 @@
 #!/usr/bin/env bash
 
 #
-# Installs OpenClaw.
+# Uninstall OpenClaw (`openclaw`).
 #
-# https://openclaw.ai/
+# OpenClaw was previously installed by its official installer script, as a
+# global npm package, usually under ~/.npm-global.
+#
+# The user's own configuration and data, in ~/.openclaw, is left in place. So
+# are the shell completion lines in the startup files, which do nothing once
+# ~/.openclaw is deleted.
+#
+# https://docs.openclaw.ai/install/uninstall
 #
 
-print_step "Installing OpenClaw."
+print_step "Uninstalling OpenClaw."
 
-# The OpenClaw package requires Node >=24.22.1 <25 || >=26.12.1. Put the pinned
-# Node version (see exec/node.sh) ahead of any other, so the installer keeps it.
-PATH="$(mise where node@26.15.1)/bin:${PATH}"
+# Neither the installer's directory nor mise's tools are on PATH in a
+# non-interactive shell.
+export PATH="${HOME}/.npm-global/bin:${PATH}"
 
-# If OpenClaw is already installed, upgrade it in place. Re-running the
-# installer would publish a second copy under the active Node, leaving the
-# gateway service (which runs the original copy) on an older version than the
-# CLI, and `openclaw doctor` then refuses the schema migration.
-if command -v openclaw >/dev/null 2>&1; then
-  print_info "Updating OpenClaw using 'openclaw update'."
-  openclaw update --yes
-else
-  # `bash -s -- <args>` forwards arguments to a piped install script.
-  # `--no-onboard` skips the interactive onboarding workflow.
-  print_info "Installing OpenClaw using official install.sh script."
-  curl -fsSL https://openclaw.ai/install.sh | bash -s -- --no-onboard
+openclaw_command=$(command -v openclaw) || openclaw_command=""
+
+if [[ -z "${openclaw_command}" ]]; then
+  print_info "OpenClaw is not installed. Skipping."
+  return 0
 fi
 
-# Create the mise shim for a newly installed `openclaw` command.
+# The package is in the npm prefix that holds the command.
+prefix=$(dirname "$(dirname "${openclaw_command}")")
+
+# Stop and remove the background gateway service first, while the command that
+# knows how to do so is still there.
+print_info "Removing the OpenClaw gateway service."
+mise exec -- openclaw uninstall --service --yes --non-interactive
+
+print_info "Uninstalling the openclaw npm package from ${prefix}."
+mise exec -- npm uninstall -g --prefix "${prefix}" openclaw
+
+# Remove the mise shim, if there is one.
 mise reshim

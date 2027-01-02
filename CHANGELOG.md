@@ -11,6 +11,7 @@
 - Stop installing Cursor CLI and the Cursor editor, and uninstall them via
   `./run/uninstall`.
 - Stop installing Hermes Agent, and uninstall it via `./run/uninstall`.
+- Stop installing OpenClaw, and uninstall it via `./run/uninstall`.
 - Skip the Ollama installer when the latest version is already installed.
 
 ## [1.14.0] - 2027-01-02

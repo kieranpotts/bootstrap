@@ -52,6 +52,7 @@ The following programs are uninstalled:
 - `jabba`, and the JDKs it installed (mise installs JDKs in its place)
 - `nvm`, and everything installed under it (mise installs Node.js and the npm
   CLIs in its place)
+- `openclaw` (your OpenClaw configuration and data are left in place)
 - `t3code` (your T3 Code data and settings are left in place)
 - `teams-for-linux`, and its package registry (settings are left in place)
 
@@ -145,7 +146,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `oh-my-posh`                 | —   | ✅  | ✅  |
 | `ollama`                     | —   | ✅  | ✅  |
 | `open-webui`                 | —   | —   | ✅  |
-| `openclaw`                   | —   | ✅  | ✅  |
 | `opencode`                   | —   | ✅  | ✅  |
 | `orca`                       | —   | —   | ✅  |
 | `pass`                       | —   | ✅  | ✅  |

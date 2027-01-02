@@ -80,7 +80,7 @@ script installs.
 | `obsidian`                   |     ✅      |     ✅     |
 | `oh-my-posh`                 |     ✅      |     —      |
 | `ollama`                     |     ✅      |     ✅     |
-| `openclaw`                   |     ✅      |     ✅     |
+| `openclaw`                   |     —       |     ✅     |
 | `opencode`                   |     ✅      |     ✅     |
 | `open-webui`                 |     ✅      |     ✅     |
 | `orca`                       |     ✅      |     —      |
