@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.14.0] - 2027-01-02
+
 - Install Node.js and the JDKs via mise, instead of NVM and Jabba.
 - Uninstall NVM and Jabba, and everything installed under them, via
   `./run/uninstall`.
