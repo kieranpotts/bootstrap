@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 
 #
-# Install Teams for Linux.
+# Uninstall Teams for Linux (`teams-for-linux`).
 #
-# It's a native desktop app that wraps the Teams web version with enhanced
-# Linux integration.
+# Teams for Linux was previously installed via APT, from the package registry
+# that `pkg/teams-for-linux.sh` removes.
 #
-# Depends on the package registry being configured via
-# `pkg/teams-for-linux.sh`.
+# The user's own settings and sign-in data, in "~/.config/teams-for-linux", are
+# left in place.
 #
 # https://ismaelmartinez.github.io/teams-for-linux/installation/
 #
 
-print_step "Installing Teams for Linux."
+print_step "Uninstalling Teams for Linux."
 
-print_info "Installing/updating Teams for Linux via APT."
-superdo apt-get install -y teams-for-linux
-
-teams-for-linux --version
+if dpkg -s teams-for-linux >/dev/null 2>&1; then
+  print_info "Uninstalling teams-for-linux via APT."
+  superdo apt-get purge -y teams-for-linux
+else
+  print_info "Teams for Linux is not installed. Skipping."
+fi

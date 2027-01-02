@@ -4,6 +4,8 @@
 
 - Stop installing Grist Desktop, and uninstall it via `./run/uninstall`.
 - Stop installing T3 Code, and uninstall it via `./run/uninstall`.
+- Stop installing Teams for Linux, and uninstall it and its package registry via
+  `./run/uninstall`.
 - Skip the Ollama installer when the latest version is already installed.
 
 ## [1.14.0] - 2027-01-02

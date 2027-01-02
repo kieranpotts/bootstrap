@@ -72,6 +72,10 @@ print_starting
 # Applications.
 step "${inc_path}/app/grist-desktop.sh"
 step "${inc_path}/app/t3code.sh"
+step "${inc_path}/app/teams-for-linux.sh"
+
+# Package registries.
+step "${inc_path}/pkg/teams-for-linux.sh"
 
 # Language runtime version managers.
 step "${inc_path}/exec/jabba.sh"

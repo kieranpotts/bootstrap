@@ -48,6 +48,7 @@ The following programs are uninstalled:
 - `nvm`, and everything installed under it (mise installs Node.js and the npm
   CLIs in its place)
 - `t3code` (your T3 Code data and settings are left in place)
+- `teams-for-linux`, and its package registry (settings are left in place)
 
 ## 💻 Programs
 
@@ -172,7 +173,6 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `sqlitebrowser`              | —   | —   | ✅  |
 | `ssh`                        | ✅  | ✅  | ✅  |
 | `tar`                        | ✅  | ✅  | ✅  |
-| `teams-for-linux`            | —   | —   | ✅  |
 | `terraform`                  | —   | ✅  | ✅  |
 | `tmux`                       | ✅  | ✅  | ✅  |
 | `unzip`                      | ✅  | ✅  | ✅  |
