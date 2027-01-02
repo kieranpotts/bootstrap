@@ -116,7 +116,7 @@ script installs.
 | `voxd`                       |     ✅      |     —      |
 | `vscode`                     |     ✅      |     ✅     |
 | `vscode-insiders`            |     ✅      |     ✅     |
-| `vscodium`                   |     ✅      |     ✅     |
+| `vscodium`                   |     —       |     ✅     |
 | `warp`                       |     —       |     ✅     |
 | `wget`                       |     ✅      |     ✅     |
 | `winc`                       |     ✅      |     —      |

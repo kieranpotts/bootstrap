@@ -61,7 +61,6 @@ run_install_steps() {
   gui_step "${inc_path}/pkg/microsoft.sh"
   step "${inc_path}/pkg/mise.sh"
   gui_step "${inc_path}/pkg/mozilla.sh"
-  gui_step "${inc_path}/pkg/vscodium.sh"
 
   # Refresh package lists with the new repositories, then upgrade everything
   # (base system + anything newly available via the added repos).
@@ -168,7 +167,6 @@ run_install_steps() {
   cli_step "${inc_path}/dev/vim.sh"
   gui_step "${inc_path}/dev/vscode.sh"
   gui_step "${inc_path}/dev/vscode-insiders.sh"
-  gui_step "${inc_path}/dev/vscodium.sh"
   gui_step "${inc_path}/dev/zed.sh"
   tui_step "${inc_path}/dev/zellij.sh"
 
