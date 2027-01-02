@@ -43,6 +43,9 @@ The following programs are uninstalled:
 
 - `aider`
 - `claude` (the npm package only; the native binary is installed in its place)
+- `jabba`, and the JDKs it installed (mise installs JDKs in its place)
+- `nvm`, and everything installed under it (mise installs Node.js and the npm
+  CLIs in its place)
 
 ## 💻 Programs
 

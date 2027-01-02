@@ -3,9 +3,9 @@
 #
 # Install mise, the polyglot tool version manager.
 #
-# Projects pin their toolchains (Python, Poetry, ShellCheck, etc.) in a
-# `mise.toml` file, so that the host and the devcontainer run the same tool
-# versions.
+# Manages the Node.js and Java versions, and the npm-based CLI tools. Projects
+# also pin their toolchains (Python, Poetry, ShellCheck, etc.) in a `mise.toml`
+# file, so that the host and the devcontainer run the same tool versions.
 #
 # Depends on `pkg/mise.sh` to set up the package source in APT.
 #
@@ -34,7 +34,9 @@ eval "$(mise activate bash)" # Activates mise
 
 # shellcheck disable=SC2154
 if [[ -f "${bashrc}" ]]; then
-  if ! grep -q "mise activate bash" "${bashrc}"; then
+  # Ignore commented-out lines. The dotfiles' `local.bashrc` ships this line
+  # commented out, which would otherwise suppress the real one.
+  if ! grep -qE '^[^#]*mise activate bash' "${bashrc}"; then
     echo "${content}" >> "${bashrc}"
   fi
 fi

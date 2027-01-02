@@ -96,8 +96,9 @@ run_install_steps() {
   # others need a human to have asked for them: not every machine (or agent
   # container) needs a JVM, PHP, Rust, or a full Docker Engine of its own.
   tui_step "${inc_path}/exec/docker.sh"
-  tui_step "${inc_path}/exec/jdk.sh"
+  # mise is first, out of alphabetical order, as it installs Node and Java.
   cli_step "${inc_path}/exec/mise.sh"
+  tui_step "${inc_path}/exec/jdk.sh"
   cli_step "${inc_path}/exec/node.sh"
   tui_step "${inc_path}/exec/php.sh"
   cli_step "${inc_path}/exec/python.sh"

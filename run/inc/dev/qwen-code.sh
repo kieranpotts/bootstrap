@@ -14,10 +14,7 @@
 
 print_step "Installing Qwen Code."
 
-# The installer has no flag to suppress its post-install auto-launch (`exec qwen`),
-# so we strip that line from the script before running it. Hacky 🙁
+print_info "Installing/updating Qwen Code globally via mise."
+mise use --global "npm:@qwen-code/qwen-code[allow_builds=true]@latest"
 
-print_info "Installing/updating Qwen Code using official install shell script."
-curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen.sh \
-  | sed '/exec qwen/d' \
-  | bash
+qwen --version

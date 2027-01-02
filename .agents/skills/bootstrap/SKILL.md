@@ -321,7 +321,7 @@ its file and re-run the relevant steps. To remove one, read and follow the
 
 - If the tool modifies `.bashrc`, then guard the append with a `grep -q` check,
   so re-running the bootstrap does not duplicate exports. See
-  `run/inc/exec/node.sh` for the pattern.
+  `run/inc/exec/mise.sh` for the pattern.
 
 - If the tool needs a third-party APT repository, then register the repository
   in its own `pkg/*` step, and keep the install itself a plain APT step. Call

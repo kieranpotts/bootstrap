@@ -69,6 +69,10 @@ inc_path="${repo_root}/run/inc"
 
 print_starting
 
+# Language runtime version managers.
+step "${inc_path}/exec/jabba.sh"
+step "${inc_path}/exec/nvm.sh"
+
 # Dev tools.
 step "${inc_path}/dev/aider.sh"
 step "${inc_path}/dev/claude-npm.sh"

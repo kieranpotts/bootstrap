@@ -8,19 +8,12 @@
 
 print_step "Installing OpenClaw."
 
-# The OpenClaw package requires Node >=24.22.1 <25 || >=26.12.1. If the active
-# Node is not supported, the installer picks the first NVM-managed version that
-# passes its own looser check - which can be a stale v26.x that the package
-# itself then rejects. Activate the pinned Node version (see exec/node.sh) so
-# the installer keeps the active runtime and does not go scanning.
-# Each step runs in its own subshell, so NVM must be loaded here explicitly.
-if [[ -s "${HOME}/.nvm/nvm.sh" ]]; then
-  . "${HOME}/.nvm/nvm.sh"
-fi
-nvm use 26.12.1 >/dev/null
+# The OpenClaw package requires Node >=24.22.1 <25 || >=26.12.1. Put the pinned
+# Node version (see exec/node.sh) ahead of any other, so the installer keeps it.
+PATH="$(mise where node@26.12.1)/bin:${PATH}"
 
 # If OpenClaw is already installed, upgrade it in place. Re-running the
-# installer would publish a second copy under the active NVM Node, leaving the
+# installer would publish a second copy under the active Node, leaving the
 # gateway service (which runs the original copy) on an older version than the
 # CLI, and `openclaw doctor` then refuses the schema migration.
 if command -v openclaw >/dev/null 2>&1; then
@@ -32,3 +25,6 @@ else
   print_info "Installing OpenClaw using official install.sh script."
   curl -fsSL https://openclaw.ai/install.sh | bash -s -- --no-onboard
 fi
+
+# Create the mise shim for a newly installed `openclaw` command.
+mise reshim

@@ -129,6 +129,10 @@ else
   touch "${HOME}/.bashrc"
 fi
 
+# Put mise's shims on PATH, so that steps can run the tools that mise installs.
+# Steps are non-interactive, so `mise activate` does not apply to them.
+export PATH="${HOME}/.local/share/mise/shims:${PATH}"
+
 # Source ANSI code variables.
 . "${inc_path}/var/ansi-codes.sh"
 

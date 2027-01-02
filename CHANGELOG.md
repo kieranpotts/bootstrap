@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- Install Node.js and the JDKs via mise, instead of NVM and Jabba.
+- Uninstall NVM and Jabba, and everything installed under them, via
+  `./run/uninstall`.
+- Install the Pi, Cline, Copilot, Hunk, Continue and Qwen Code CLIs through
+  mise's npm backend, so that they stay available when the Node.js version
+  changes.
+- Install inshellisense with NPM into `~/.local`, for the same reason.
+- Fix mise not being activated, and inshellisense not starting, when the
+  dotfiles' `local.bashrc` is in use.
 - Install diffie (`diffie`), in the `gui` profile.
 - Install Winc (`winc`), in the `gui` profile.
 - Install Ghostscript (`gs`), via APT, in every profile.

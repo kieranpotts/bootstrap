@@ -4,21 +4,22 @@
 # Installs inshellisense - IDE-style autocomplete for the shell - and wires
 # it into Bash startup so it launches automatically in new shell sessions.
 #
-# Requires Node.js >=18 <23.
+# Requires Node.js. Installed with npm into `~/.local`, not into one Node.js
+# version's directory, so that `is` stays on PATH when mise switches version.
+# A shell that cannot find `is` closes on startup. It is not installed through
+# mise, whose npm backend rejects packages with few downloads.
 #
 # https://github.com/microsoft/inshellisense
 #
 
 print_step "Installing inshellisense."
 
-# Install steps are run in non-interactive subshells.
-# Need to re-source NVM, so npm is available in the subshell.
-if [[ -s "${HOME}/.nvm/nvm.sh" ]]; then
-  . "${HOME}/.nvm/nvm.sh"
-fi
+# Install steps are run in non-interactive subshells, where ~/.local/bin may not
+# be on PATH.
+export PATH="${HOME}/.local/bin:${PATH}"
 
-print_info "Installing/updating inshellisense globally via NPM."
-npm install -g @microsoft/inshellisense
+print_info "Installing/updating inshellisense via NPM."
+npm install -g --prefix "${HOME}/.local" @microsoft/inshellisense
 
 is --version
 
@@ -49,7 +50,8 @@ print_info "Configuring ~/.bashrc to load inshellisense shell startup."
 # initializes in a top-level terminal, never inside a tmux pane.
 # shellcheck disable=SC2154
 if [[ -f "${bashrc}" ]]; then
-  if ! grep -qF "inshellisense/init/bash/init.sh" "${bashrc}"; then
+  # Ignore commented-out lines, as the dotfiles ship this block commented out.
+  if ! grep -qE "^[^#]*inshellisense/init/bash/init\.sh" "${bashrc}"; then
     {
       echo "if [[ -z \"\${TMUX}\" ]]; then"
       is init bash | sed 's/^/  /'
