@@ -86,6 +86,8 @@ step "${inc_path}/dev/aider.sh"
 step "${inc_path}/dev/claude-npm.sh"
 step "${inc_path}/dev/cline.sh"
 step "${inc_path}/dev/continue.sh"
+step "${inc_path}/dev/cursor-cli.sh"
+step "${inc_path}/dev/cursor-gui.sh"
 
 # Print outcomes.
 print_finished

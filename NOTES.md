@@ -23,8 +23,8 @@ script installs.
 | `copilot`                    |     ✅      |     ✅     |
 | `ctop`                       |     ✅      |     ✅     |
 | `curl`                       |     ✅      |     ✅     |
-| `cursor-cli`                 |     ✅      |     ✅     |
-| `cursor-gui`                 |     ✅      |     ✅     |
+| `cursor-cli`                 |     —       |     ✅     |
+| `cursor-gui`                 |     —       |     ✅     |
 | `deja-dup`                   |     ✅      |     ✅     |
 | `delta`                      |     ✅      |     —      |
 | `diffie`                     |     ✅      |     —      |
