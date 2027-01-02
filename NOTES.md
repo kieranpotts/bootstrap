@@ -121,6 +121,7 @@ script installs.
 | `vscodium`                   |     ✅      |     ✅     |
 | `warp`                       |     ✅      |     ✅     |
 | `wget`                       |     ✅      |     ✅     |
+| `winc`                       |     ✅      |     —      |
 | `xpdf-reader`                |     ✅      |     ✅     |
 | `xz`                         |     ✅      |     —      |
 | `zed`                        |     ✅      |     ✅     |

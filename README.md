@@ -179,6 +179,7 @@ The profiles are cumulative — `cli` ⊆ `tui` ⊆ `gui`.
 | `vscodium`                   | —   | —   | ✅  |
 | `warp`                       | —   | —   | ✅  |
 | `wget`                       | ✅  | ✅  | ✅  |
+| `winc`                       | —   | —   | ✅  |
 | `xpdf-reader`                | —   | ✅  | ✅  |
 | `xz`                         | ✅  | ✅  | ✅  |
 | `zed`                        | —   | —   | ✅  |
