@@ -24,7 +24,4 @@ if [[ -f "${bashrc}" ]]; then
     } >> "${bashrc}"
 
   fi
-
-  print_info "Re-sourcing ~/.bashrc to pick up changes."
-  . "${HOME}/.bashrc"
 fi

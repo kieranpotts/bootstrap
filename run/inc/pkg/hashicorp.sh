@@ -14,10 +14,11 @@ wget -qO- https://apt.releases.hashicorp.com/gpg | \
   gpg --dearmor | \
   superdo tee /usr/share/keyrings/hashicorp-archive-keyring.gpg > /dev/null
 
-# Verify the key's fingerprint.
-gpg --no-default-keyring \
-  --keyring /usr/share/keyrings/hashicorp-archive-keyring.gpg \
-  --fingerprint
+# Print the key's fingerprint. `--show-keys` reads the file without consulting
+# the user's trust database. Listing it as a keyring instead exits 2 when that
+# database names trusted keys the keyring doesn't hold.
+gpg --show-keys --with-fingerprint \
+  /usr/share/keyrings/hashicorp-archive-keyring.gpg
 
 # Add the official HashiCorp registry to your system.
 #

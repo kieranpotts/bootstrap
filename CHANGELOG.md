@@ -21,6 +21,15 @@
   profile.
 - Install Grist Desktop (`grist-desktop`), in the `gui` profile.
 - Renamed `bootstrap` agent skill.
+- Bump pinned Node.js from v26.12.1 to v26.15.1, for the December 2026 security
+  fixes.
+- Fix the HashiCorp registry step failing when the GnuPG trust database names
+  keys that are not in the HashiCorp keyring.
+- Fix `apt update` rejecting the Warp registry after Warp rotated its signing
+  key. The key is now re-fetched on every run.
+- Fix the Rust step failing when the dotfiles' `local.bashrc` is in use. The
+  bootstrapper no longer sources `~/.bashrc`, which also loaded local secrets
+  into the run.
 
 ## [1.13.2] - 2026-10-29
 

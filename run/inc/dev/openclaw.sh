@@ -10,7 +10,7 @@ print_step "Installing OpenClaw."
 
 # The OpenClaw package requires Node >=24.22.1 <25 || >=26.12.1. Put the pinned
 # Node version (see exec/node.sh) ahead of any other, so the installer keeps it.
-PATH="$(mise where node@26.12.1)/bin:${PATH}"
+PATH="$(mise where node@26.15.1)/bin:${PATH}"
 
 # If OpenClaw is already installed, upgrade it in place. Re-running the
 # installer would publish a second copy under the active Node, leaving the

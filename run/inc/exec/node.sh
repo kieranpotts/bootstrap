@@ -22,13 +22,13 @@ print_step "Installing Node.js via mise."
 # The first version listed is the global default. Projects select another with
 # a `mise.toml` or `.nvmrc` file.
 #
-# Node.js v26 is not yet LTS, so we pin the latest release for now. Pin the
-# first LTS version once it is published.
+# Node.js v26 is pinned to a later release than its first LTS version (26.13.0),
+# which lacks the security fixes of December 2026 (released in 26.15.0).
 # https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V26.md
 # https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md
 # https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V22.md
 # https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V20.md
-mise use --global node@26.12.1 node@24.11.0 node@22.11.0 node@20.9.0
+mise use --global node@26.15.1 node@24.11.0 node@22.11.0 node@20.9.0
 
 # Switch Node.js version in directories that have a `.nvmrc` file.
 mise settings add idiomatic_version_file_enable_tools node

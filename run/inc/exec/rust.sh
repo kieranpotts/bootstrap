@@ -40,11 +40,6 @@ if [[ -f "${bashrc}" ]]; then
   if ! grep -q 'cargo/env' "${bashrc}"; then
     echo "${content}" >> "${bashrc}"
   fi
-
-  # Re-source bashrc now, so `cargo` and `rustc` are immediately available
-  # to subsequent steps in the bootstrap run.
-  # shellcheck disable=SC1090
-  . "${bashrc}"
 fi
 
 # Print the installed versions.
